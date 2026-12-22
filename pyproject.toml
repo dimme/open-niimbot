@@ -5,10 +5,11 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "open-niimbot"
 version = "0.1.0"
-description = "Design and print labels on a Niimbot B1 from the command line, a desktop app or a website"
+description = "Design and print labels on a Niimbot B1 over USB or Bluetooth, from the command line or a desktop app"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "bleak>=3.0",
     "pillow>=10.1",
     "pyserial>=3.5",
     "python-barcode>=0.15",

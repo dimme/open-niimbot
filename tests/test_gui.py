@@ -7,11 +7,14 @@ pytest.importorskip("PySide6.QtWidgets")
 
 from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
-from PySide6.QtWidgets import QApplication, QLineEdit, QMessageBox, QPlainTextEdit
+from PySide6.QtWidgets import QApplication, QLineEdit, QPlainTextEdit
 
-from open_niimbot import store
+from open_niimbot import bluetooth, store
+from open_niimbot.errors import BluetoothUnavailable
+from open_niimbot.gui import app as app_module
+from open_niimbot.gui import dialogs
 from open_niimbot.gui.app import NEW_ELEMENTS, MainWindow
-from open_niimbot.gui.dialogs import PrintDialog, WebsitesDialog
+from open_niimbot.gui.dialogs import PrintDialog, PrinterDialog
 
 
 @pytest.fixture
@@ -112,17 +115,46 @@ def test_print(window, tmp_path):
     assert page.name.endswith("x2.png")
 
 
-def test_websites(window, monkeypatch, tmp_path):
-    monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
-    warnings = []
-    monkeypatch.setattr(QMessageBox, "warning", lambda *a: warnings.append(a[-1]))
-    dialog = WebsitesDialog(window)
-    dialog.address.setText("shop.example.com")
-    dialog.allow()
-    assert store.Config.load().allowed_origins == ["https://shop.example.com"]
-    dialog.address.setText("ftp://x")
-    dialog.allow()
-    assert len(warnings) == 1
-    dialog.list.setCurrentRow(0)
-    dialog.remove()
-    assert store.Config.load().allowed_origins == []
+def test_choose_printer(window, monkeypatch):
+    monkeypatch.setattr(dialogs, "find_ports", lambda: ["/dev/ttyACM0"])
+    monkeypatch.setattr(bluetooth, "find_names", lambda: ["B1-A1"])
+    monkeypatch.setattr(window, "check_printer", lambda: None)
+    dialog = PrinterDialog(window.port, window)
+    assert dialog.port() == window.port  # the current choice stays selected
+    assert dialog._thread.wait(10_000)
+    QApplication.processEvents()
+    assert dialog.list.count() == 4
+    dialog.list.setCurrentRow(3)
+    window._use_printer(dialog.port())
+    assert (window.port, store.Config.load().printer) == ("bt:B1-A1", "bt:B1-A1")
+    window._use_printer(None)
+    assert store.Config.load().printer is None
+
+
+def test_bluetooth_problem_is_shown_when_choosing(window, monkeypatch):
+    def unavailable():
+        raise BluetoothUnavailable("Bluetooth is off.")
+
+    monkeypatch.setattr(bluetooth, "find_names", unavailable)
+    dialog = PrinterDialog(None, window)
+    assert dialog._thread.wait(10_000)
+    QApplication.processEvents()
+    assert dialog._message.text() == "Bluetooth is off."
+    assert dialog.port() is None
+
+
+def test_only_usb_is_checked_again_and_again(window, monkeypatch):
+    checks, ports = [], []
+    monkeypatch.setattr(window, "check_printer", lambda: checks.append(window.port))
+    monkeypatch.setattr(app_module, "find_ports", lambda: ports)
+    window._had_usb = False
+    for port in ("bt:B1-A1", "bt", None):
+        window.port = port
+        window._poll_printer()
+    assert checks == []
+    ports.append("/dev/ttyACM0")
+    window._poll_printer()
+    ports.clear()
+    window._poll_printer()  # unplugged, so look once more
+    window._poll_printer()
+    assert checks == [None, None]

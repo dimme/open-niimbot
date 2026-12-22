@@ -13,6 +13,7 @@ from PIL import Image
 from serial.tools import list_ports
 
 from .errors import (
+    BluetoothUnavailable,
     CommunicationError,
     LabelError,
     NiimbotError,
@@ -92,6 +93,7 @@ class SerialTransport:
 
 @dataclass
 class Status:
+    port: str
     model: str
     serial: str
     firmware: str
@@ -110,7 +112,8 @@ Progress = Callable[[int, int], None]
 
 
 class Printer:
-    def __init__(self, transport: Transport) -> None:
+    def __init__(self, transport: Transport, port: str = "") -> None:
+        self.port = port
         self._transport = transport
         self._reader = PacketReader()
         self._pending: list[Packet] = []
@@ -123,6 +126,7 @@ class Printer:
 
     def status(self) -> Status:
         status = Status(
+            port=self.port,
             model="B1",
             serial=self._info(Info.SERIAL).decode("ascii", "replace"),
             firmware=_version(self._info(Info.FIRMWARE)),
@@ -336,6 +340,7 @@ def _fit_head(image: Image.Image) -> Image.Image:
 
 
 def find_ports() -> list[str]:
+    """Return the serial ports of printers connected with a USB cable."""
     return sorted(port.device for port in list_ports.comports() if port.vid == USB_VENDOR_ID)
 
 
@@ -343,27 +348,45 @@ def find_ports() -> list[str]:
 def open_printer(port: str | None = None, lock_timeout: float = 30.0) -> Iterator[Printer]:
     """Open the printer for one job and release it afterwards.
 
-    The port is locked while open, so the command line, the app and the web
-    agent can share a printer and simply wait for each other. A port of the
-    form ``sim:DIRECTORY`` opens a simulated printer that writes PNG files.
+    The printer is locked while open, so the command line and the app can share
+    it and simply wait for each other. ``port`` is one of:
+
+    * nothing: the printer on USB, or else the one in Bluetooth range
+    * a serial port, such as ``/dev/ttyACM0``
+    * ``bt:NAME``, a Bluetooth name or address, or ``bt`` for the only one in range
+    * ``sim:DIRECTORY``, a simulated printer that writes PNG files
     """
-    transport: Transport
+    port, transport = _connect(port, lock_timeout)
+    try:
+        yield Printer(transport, port)
+    finally:
+        transport.close()
+
+
+def _connect(port: str | None, lock_timeout: float) -> tuple[str, Transport]:
     if port and port.startswith("sim:"):
         from .simulator import SimulatedPrinter
 
-        transport = SimulatedPrinter(port.removeprefix("sim:") or ".")
-    else:
-        if not port:
-            ports = find_ports()
-            if not ports:
-                raise PrinterNotFound("No Niimbot printer found. Is the USB cable connected?")
-            if len(ports) > 1:
-                raise PrinterNotFound(
-                    f"Several printers found ({', '.join(ports)}). Choose one with --printer."
-                )
-            port = ports[0]
-        transport = SerialTransport(port, lock_timeout)
+        return port, SimulatedPrinter(port.removeprefix("sim:") or ".")
+    if port and (port == "bt" or port.startswith("bt:")):
+        return _connect_bluetooth(port[3:] or None, lock_timeout)
+    if port:
+        return port, SerialTransport(port, lock_timeout)
+    ports = find_ports()
+    if len(ports) > 1:
+        raise PrinterNotFound(
+            f"Several printers found ({', '.join(ports)}). Choose one with --printer."
+        )
+    if ports:
+        return ports[0], SerialTransport(ports[0], lock_timeout)
     try:
-        yield Printer(transport)
-    finally:
-        transport.close()
+        return _connect_bluetooth(None, lock_timeout)
+    except BluetoothUnavailable as error:
+        raise BluetoothUnavailable(f"No Niimbot printer found on USB. {error}") from error
+
+
+def _connect_bluetooth(name: str | None, lock_timeout: float) -> tuple[str, Transport]:
+    from .bluetooth import BluetoothTransport  # slow to load, and often not needed
+
+    transport = BluetoothTransport(name, lock_timeout)
+    return f"bt:{transport.name}", transport

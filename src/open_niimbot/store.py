@@ -7,14 +7,12 @@ import os
 import re
 import sys
 import tempfile
-from dataclasses import asdict, dataclass, field, fields
+from dataclasses import asdict, dataclass, fields
 from pathlib import Path
-from urllib.parse import urlsplit
 
 from .errors import LabelError, NiimbotError, TemplateNotFound
 from .label import Label
 
-DEFAULT_WEB_PORT = 17321
 _NAME = re.compile(r"\w[\w .-]{0,63}")
 
 
@@ -46,11 +44,9 @@ def _write(path: Path, text: str) -> None:
 
 @dataclass
 class Config:
-    printer: str | None = None  # serial port, or None to find it
+    printer: str | None = None  # as for --printer, or None to find it
     width: float = 50.0  # default label size in mm
     height: float = 30.0
-    web_port: int = DEFAULT_WEB_PORT
-    allowed_origins: list[str] = field(default_factory=list)
 
     @classmethod
     def load(cls) -> Config:
@@ -66,25 +62,6 @@ class Config:
 
     def save(self) -> None:
         _write(config_dir() / "config.json", json.dumps(asdict(self), indent=2) + "\n")
-
-
-def normalize_origin(text: str) -> str:
-    """Turn what a user types into the form browsers send as Origin."""
-    text = text.strip()
-    parts = urlsplit(text if "://" in text else f"https://{text}")
-    try:
-        port = parts.port
-    except ValueError:
-        port = -1
-    if parts.scheme not in ("http", "https") or not parts.hostname or port == -1:
-        raise NiimbotError(f"{text!r} is not a website address such as https://shop.example.com")
-    host = parts.hostname
-    try:
-        host = f"[{host}]" if ":" in host else host.encode("idna").decode("ascii")
-    except UnicodeError as error:
-        raise NiimbotError(f"{text!r} is not a valid website address.") from error
-    default = {"http": 80, "https": 443}[parts.scheme]
-    return f"{parts.scheme}://{host}" + (f":{port}" if port and port != default else "")
 
 
 # Templates

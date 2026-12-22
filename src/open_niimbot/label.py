@@ -106,8 +106,8 @@ class Picture(Element):
         "fit": ("contain", "stretch"),
     }
 
-    # A data URI. Paths and links are refused on purpose: labels may come from
-    # websites, which must not be able to read files or reach the network.
+    # A data URI. Paths and links are refused on purpose: label files may come
+    # from someone else, and must not be able to read files or reach the network.
     src: str = ""
     mode: str = "threshold"
     threshold: int = 128

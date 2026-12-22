@@ -23,9 +23,9 @@ from PySide6.QtWidgets import (
 from .. import store
 from ..errors import NiimbotError, PrinterBusy
 from ..label import ELEMENT_TYPES, Element, Label
-from ..printer import open_printer
+from ..printer import find_ports, open_printer
 from .canvas import Canvas
-from .dialogs import PrintDialog, TemplateDialog, WebsitesDialog
+from .dialogs import PrintDialog, PrinterDialog, TemplateDialog
 from .inspector import TITLES, Inspector
 
 STATUS_INTERVAL_MS = 15_000
@@ -58,7 +58,8 @@ class StatusThread(QThread):
         except NiimbotError as error:
             self.result.emit(str(error))
             return
-        parts = [f"Printer: {status.model}"]
+        bluetooth = status.port.startswith("bt:")
+        parts = [f"Printer: {status.model}{' (Bluetooth)' if bluetooth else ''}"]
         if status.lid_closed is False:
             parts.append("lid open")
         if status.labels_loaded is False:
@@ -117,8 +118,9 @@ class MainWindow(QMainWindow):
 
         if watch_printer:
             self._poll = QTimer(self, interval=STATUS_INTERVAL_MS)
-            self._poll.timeout.connect(self.check_printer)
+            self._poll.timeout.connect(self._poll_printer)
             self._poll.start()
+            self._had_usb = bool(find_ports())
             self.check_printer()
 
     def _build_actions(self) -> None:
@@ -145,7 +147,8 @@ class MainWindow(QMainWindow):
         delete = action("Delete", self.delete, keys.Delete)
         front = action("Bring to front", lambda: self.reorder(True), "Ctrl+]")
         back = action("Send to back", lambda: self.reorder(False), "Ctrl+[")
-        websites = action("Printing from websites...", self.websites)
+        choose = action("Choose printer...", self.choose_printer)
+        check = action("Check printer now", self.check_printer_now)
 
         file = self.menuBar().addMenu("&File")
         file.addActions([new, open_, save, save_as])
@@ -157,7 +160,7 @@ class MainWindow(QMainWindow):
         edit.addActions([self.undo_action, self.redo_action])
         edit.addSeparator()
         edit.addActions([duplicate, delete, front, back])
-        self.menuBar().addMenu("&Websites").addAction(websites)
+        self.menuBar().addMenu("&Printer").addActions([choose, check])
 
         bar = QToolBar("Tools", movable=False)
         self.addToolBar(bar)
@@ -316,7 +319,7 @@ class MainWindow(QMainWindow):
 
     def save_as(self) -> bool:
         name, accepted = QInputDialog.getText(
-            self, "Save template", "Name (websites and the command line use it too):",
+            self, "Save template", "Name (the command line uses it too):",
             text=self.name or "",
         )  # fmt: skip
         name = name.strip()
@@ -351,7 +354,7 @@ class MainWindow(QMainWindow):
         if path:
             self._guard(lambda: Path(path).write_text(self.label.to_json(), "utf-8"))
 
-    # Printer and websites
+    # Printer
 
     def print(self) -> None:
         self._remember()
@@ -361,8 +364,36 @@ class MainWindow(QMainWindow):
         PrintDialog(copy.deepcopy(self.label), self.port, self).exec()
         self.check_printer()
 
-    def websites(self) -> None:
-        self._guard(lambda: WebsitesDialog(self).exec())
+    def choose_printer(self) -> None:
+        dialog = PrinterDialog(self.port, self)
+        if dialog.exec():
+            self._guard(lambda: self._use_printer(dialog.port()))
+
+    def _use_printer(self, port: str | None) -> None:
+        config = store.Config.load()
+        config.printer = port
+        config.save()
+        self.port = port
+        self.check_printer_now()
+
+    def _poll_printer(self) -> None:
+        """Keep the status current, but only over USB.
+
+        Connecting over Bluetooth this often would keep the printer from
+        switching itself off, and phones from reaching it.
+        """
+        if self.port:
+            if not self.port.startswith("bt"):
+                self.check_printer()
+            return
+        has_usb = bool(find_ports())
+        if has_usb or self._had_usb:
+            self.check_printer()
+        self._had_usb = has_usb
+
+    def check_printer_now(self) -> None:
+        self._printer_status.setText("Looking for the printer...")
+        self.check_printer()
 
     def check_printer(self) -> None:
         if self._status_thread and self._status_thread.isRunning():
@@ -375,8 +406,11 @@ class MainWindow(QMainWindow):
         if not self._may_discard():
             event.ignore()
             return
-        if self._status_thread:
-            self._status_thread.wait()
+        # A search over Bluetooth can take a few seconds to end.
+        self.hide()
+        QApplication.processEvents()
+        for thread in self.findChildren(QThread):
+            thread.wait()
         event.accept()
 
 

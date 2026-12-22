@@ -74,23 +74,11 @@ def test_config(capsys):
     assert store.Config.load().width == 40
 
 
-def test_web_origins():
-    assert main(["web", "allow", "Shop.example.com/orders"]) == 0
-    assert main(["web", "allow", "http://localhost:3000"]) == 0
-    assert store.Config.load().allowed_origins == [
-        "https://shop.example.com", "http://localhost:3000",
-    ]  # fmt: skip
-    assert main(["web", "deny", "https://shop.example.com"]) == 0
-    assert main(["web", "deny", "https://shop.example.com"]) == 1
-
-
-def test_origin_forms():
-    assert store.normalize_origin("https://a.se:443/") == "https://a.se"
-    assert store.normalize_origin("http://[::1]:80") == "http://[::1]"
-    assert store.normalize_origin("https://räksmörgås.se") == "https://xn--rksmrgs-5wao1o.se"
-    for bad in ("", "ftp://a.se", "https://", "https://a.se:99999"):
-        with pytest.raises(NiimbotError):
-            store.normalize_origin(bad)
+def test_settings_of_older_versions_still_load(private_config):
+    private_config.mkdir()
+    old = {"width": 40, "web_port": 17321, "allowed_origins": ["https://shop.example.com"]}
+    (private_config / "config.json").write_text(json.dumps(old), "utf-8")
+    assert store.Config.load().width == 40
 
 
 @pytest.mark.parametrize("name", ["../evil", "a/b", ".hidden", "", "x" * 65])

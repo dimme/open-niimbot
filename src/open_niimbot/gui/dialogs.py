@@ -1,16 +1,16 @@
-"""Dialogs for printing, templates and website access."""
+"""Dialogs for printing, templates and choosing a printer."""
 
 from __future__ import annotations
 
-from PySide6.QtCore import QThread, Signal
+from PySide6.QtCore import Qt, QThread, Signal
 from PySide6.QtWidgets import (
     QDialog,
     QDialogButtonBox,
     QFormLayout,
-    QHBoxLayout,
     QLabel,
     QLineEdit,
     QListWidget,
+    QListWidgetItem,
     QMessageBox,
     QProgressBar,
     QPushButton,
@@ -18,10 +18,10 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .. import service, store
+from .. import store
 from ..errors import NiimbotError
 from ..label import Label
-from ..printer import MAX_PAGES, open_printer
+from ..printer import MAX_PAGES, find_ports, open_printer
 from ..protocol import LabelType
 from ..render import render
 
@@ -155,82 +155,86 @@ class TemplateDialog(QDialog):
             self.list.takeItem(self.list.currentRow())
 
 
-class WebsitesDialog(QDialog):
-    """Manages which websites may print, and the background agent."""
+class SearchThread(QThread):
+    found = Signal(list)
+    failed = Signal(str)
 
-    def __init__(self, parent=None) -> None:
-        super().__init__(parent)
-        self.setWindowTitle("Printing from websites")
-        self.setMinimumWidth(460)
-        intro = QLabel(
-            "Websites on this list may print on this computer. They can also see the names and "
-            "fields of your templates, and the printer status."
-        )
-        intro.setWordWrap(True)
-        self.list = QListWidget()
-        self.address = QLineEdit(placeholderText="https://shop.example.com")
-        self.address.returnPressed.connect(self.allow)
-        allow = QPushButton("Allow", autoDefault=False)
-        allow.clicked.connect(self.allow)
-        remove = QPushButton("Remove", autoDefault=False)
-        remove.clicked.connect(self.remove)
-        row = QHBoxLayout()
-        for widget in (self.address, allow, remove):
-            row.addWidget(widget)
-        self._agent = QLabel()
-        self._agent.setWordWrap(True)
-        self._toggle = QPushButton(autoDefault=False)
-        self._toggle.clicked.connect(self._toggle_agent)
-        close = QDialogButtonBox(QDialogButtonBox.StandardButton.Close)
-        close.rejected.connect(self.reject)
-        layout = QVBoxLayout(self)
-        layout.addWidget(intro)
-        layout.addWidget(self.list)
-        layout.addLayout(row)
-        layout.addWidget(self._agent)
-        layout.addWidget(self._toggle)
-        layout.addWidget(close)
-        self._refresh()
+    def run(self) -> None:
+        from .. import bluetooth
 
-    def _refresh(self) -> None:
-        self.list.clear()
-        self.list.addItems(store.Config.load().allowed_origins)
-        installed = service.is_installed()
-        self._agent.setText(
-            "The print agent runs in the background and starts at login."
-            if installed
-            else "The print agent is not set up to run in the background. "
-            "Websites need it to reach the printer."
-        )
-        self._toggle.setText("Turn off" if installed else "Turn on")
-
-    def _attempt(self, action) -> bool:
+        self.found.emit(find_ports())
         try:
-            action()
+            self.found.emit([f"bt:{name}" for name in bluetooth.find_names()])
         except NiimbotError as error:
-            QMessageBox.warning(self, "Websites", str(error))
-            return False
-        self._refresh()
-        return True
+            self.failed.emit(str(error))
 
-    def allow(self) -> None:
-        def action() -> None:
-            origin = store.normalize_origin(self.address.text())
-            config = store.Config.load()
-            if origin not in config.allowed_origins:
-                config.allowed_origins.append(origin)
-                config.save()
 
-        if self._attempt(action):
-            self.address.clear()
+class PrinterDialog(QDialog):
+    """Lets the user pick a printer on USB or in Bluetooth range."""
 
-    def remove(self) -> None:
-        item = self.list.currentItem()
-        if item:
-            config = store.Config.load()
-            config.allowed_origins = [o for o in config.allowed_origins if o != item.text()]
-            config.save()
-            self._refresh()
+    def __init__(self, port: str | None, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("Choose printer")
+        self.setMinimumWidth(420)
+        self.list = QListWidget()
+        self._add("Automatic (USB, or else Bluetooth)", None)
+        if port:
+            self._add_port(port)
+        self.list.setCurrentRow(self.list.count() - 1)
+        self.list.itemDoubleClicked.connect(self.accept)
+        self._message = QLabel()
+        self._message.setWordWrap(True)
+        self._message.setMinimumHeight(2 * self.fontMetrics().lineSpacing())
+        self._again = QPushButton("Search again", autoDefault=False)
+        self._again.clicked.connect(self.search)
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Ok | QDialogButtonBox.StandardButton.Cancel
+        )
+        buttons.addButton(self._again, QDialogButtonBox.ButtonRole.ActionRole)
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout = QVBoxLayout(self)
+        layout.addWidget(self.list)
+        layout.addWidget(self._message)
+        layout.addWidget(buttons)
+        self.search()
 
-    def _toggle_agent(self) -> None:
-        self._attempt(service.uninstall if service.is_installed() else service.install)
+    def port(self) -> str | None:
+        return self.list.currentItem().data(Qt.ItemDataRole.UserRole)
+
+    def search(self) -> None:
+        self._again.setEnabled(False)
+        self._error = ""
+        self._message.setText("Searching...")
+        self._thread = SearchThread(self)
+        self._thread.found.connect(self._add_ports)
+        self._thread.failed.connect(self._fail)
+        self._thread.finished.connect(self._finish)
+        self._thread.start()
+
+    def _add(self, text: str, port: str | None) -> None:
+        item = QListWidgetItem(text)
+        item.setData(Qt.ItemDataRole.UserRole, port)
+        self.list.addItem(item)
+
+    def _add_port(self, port: str) -> None:
+        known = [
+            self.list.item(row).data(Qt.ItemDataRole.UserRole) for row in range(self.list.count())
+        ]
+        if port not in known:
+            bluetooth = port.startswith("bt:")
+            self._add(f"{port[3:]} (Bluetooth)" if bluetooth else port, port)
+
+    def _add_ports(self, ports: list[str]) -> None:
+        for port in ports:
+            self._add_port(port)
+
+    def _fail(self, message: str) -> None:
+        self._error = message
+
+    def _finish(self) -> None:
+        self._again.setEnabled(True)
+        self._message.setText(
+            self._error
+            or "Printer missing? Switch it on, and disconnect it from the Niimbot phone app."
+        )

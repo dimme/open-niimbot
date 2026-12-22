@@ -1,37 +1,37 @@
-"""Errors shown to users. Every error has a stable code for API clients."""
+"""Errors shown to users."""
 
 
 class NiimbotError(Exception):
-    code = "error"
+    pass
 
 
 class PrinterNotFound(NiimbotError):
-    code = "printer_not_found"
+    pass
+
+
+class BluetoothUnavailable(PrinterNotFound):
+    """This computer has no Bluetooth, or it is switched off."""
 
 
 class PrinterOff(NiimbotError):
-    code = "printer_off"
+    pass
 
 
 class PrinterBusy(NiimbotError):
-    code = "printer_busy"
+    pass
 
 
 class PrinterFault(NiimbotError):
     """The printer reported a problem, for example an open lid or no paper."""
 
-    code = "printer_fault"
-
 
 class CommunicationError(NiimbotError):
-    code = "communication_error"
+    pass
 
 
 class LabelError(NiimbotError):
     """The label definition or its data is invalid."""
 
-    code = "invalid_label"
-
 
 class TemplateNotFound(LabelError):
-    code = "template_not_found"
+    pass

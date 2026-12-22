@@ -8,8 +8,8 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, service, store
-from .errors import LabelError, NiimbotError
+from . import __version__, store
+from .errors import BluetoothUnavailable, LabelError, NiimbotError
 from .label import QR, Barcode, Label, Picture, Text, encode_data_uri
 from .printer import find_ports, open_printer
 from .protocol import LabelType
@@ -46,8 +46,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     device = argparse.ArgumentParser(add_help=False)
     device.add_argument(
-        "--printer", metavar="PORT",
-        help="serial port, or sim:FOLDER to write PNG files instead of printing",
+        "--printer", metavar="PRINTER",
+        help="serial port, bt:NAME for Bluetooth, or sim:FOLDER to write PNG files instead",
     )  # fmt: skip
     output = argparse.ArgumentParser(add_help=False, parents=[device])
     output.add_argument("-n", "--copies", type=int, default=1, help="copies of each label")
@@ -63,6 +63,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     command = add("status", _status, "Show the printer, battery and label roll.", [device])
     command.add_argument("--json", action="store_true", help="machine readable output")
+
+    add("printers", _printers, "List the printers on USB and in Bluetooth range.")
 
     command = add("text", _text, "Print a text label.", [output, size])
     command.add_argument("text", help=r"the text, \n starts a new line")
@@ -104,23 +106,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     command = add("config", _config, "Show or change the defaults.")
     command.add_argument("--size", type=_size, metavar="WxH", help="default label size in mm")
-    command.add_argument("--printer", metavar="PORT", help="serial port, or 'auto'")
-
-    web = commands.add_parser("web", help="Choose which websites may print.")
-    group = web.add_subparsers(metavar="ACTION", required=True)
-    add("list", _web_list, "List the websites that may print.", to=group)
-    command = add("allow", _web_allow, "Let a website print.", to=group)
-    command.add_argument("origin", help="for example https://shop.example.com")
-    command = add("deny", _web_deny, "Stop a website from printing.", to=group)
-    command.add_argument("origin")
-
-    command = add("serve", _serve, "Run the agent that websites print through.", [device])
-    command.add_argument("--port", type=int, help=f"default {store.DEFAULT_WEB_PORT}")
-
-    background = commands.add_parser("service", help="Run the web agent in the background.")
-    group = background.add_subparsers(metavar="ACTION", required=True)
-    add("install", _service_install, "Start the agent now and at every login.", to=group)
-    add("uninstall", _service_uninstall, "Stop the agent and do not start it again.", to=group)
+    command.add_argument("--printer", help="serial port, bt:NAME, or 'auto'")
 
     add("gui", _gui, "Open the label designer.")
     return parser
@@ -270,6 +256,23 @@ def _read_csv(path: str) -> list[dict]:
 # Everything else
 
 
+def _printers(arguments) -> None:
+    from . import bluetooth
+
+    ports = find_ports()
+    for port in ports:
+        print(f"{port}  (USB)")
+    try:
+        names = bluetooth.find_names()
+    except BluetoothUnavailable as error:
+        names = []
+        print(error, file=sys.stderr)
+    for name in names:
+        print(f"bt:{name}  (Bluetooth)")
+    if not ports and not names:
+        print("No printers found. A printer that is connected to a phone does not show up.")
+
+
 def _status(arguments) -> None:
     port = arguments.printer or store.Config.load().printer
     with open_printer(port) as printer:
@@ -282,7 +285,7 @@ def _status(arguments) -> None:
         return "unknown" if value is None else yes if value else no
 
     print(f"Printer   Niimbot {status.model}, serial {status.serial}")
-    print(f"Port      {port or find_ports()[0]}")
+    print(f"Port      {status.port}")
     print(f"Firmware  {status.firmware} (hardware {status.hardware})")
     print(f"Battery   {status.battery}%" if status.battery is not None else "Battery   unknown")
     print(f"Lid       {words(status.lid_closed, 'closed', 'open')}")
@@ -334,49 +337,6 @@ def _config(arguments) -> None:
     print(f"Label size  {config.width:g}x{config.height:g} mm")
     print(f"Printer     {config.printer or 'auto'}")
     print(f"Files       {store.config_dir()}")
-
-
-def _web_list(arguments) -> None:
-    origins = store.Config.load().allowed_origins
-    print("\n".join(origins) if origins else "No website may print yet.")
-
-
-def _web_allow(arguments) -> None:
-    origin = store.normalize_origin(arguments.origin)
-    config = store.Config.load()
-    if origin not in config.allowed_origins:
-        config.allowed_origins.append(origin)
-        config.save()
-    print(f"{origin} may now print.")
-
-
-def _web_deny(arguments) -> None:
-    origin = store.normalize_origin(arguments.origin)
-    config = store.Config.load()
-    if origin not in config.allowed_origins:
-        raise NiimbotError(f"{origin} was not allowed in the first place.")
-    config.allowed_origins.remove(origin)
-    config.save()
-    print(f"{origin} may no longer print.")
-
-
-def _serve(arguments) -> None:
-    from .server import serve
-
-    config = store.Config.load()
-    serve(arguments.port or config.web_port, arguments.printer)
-
-
-def _service_install(arguments) -> None:
-    service.install()
-    print("The web agent is running and will start at every login.")
-
-
-def _service_uninstall(arguments) -> None:
-    if service.uninstall():
-        print("The web agent is stopped and will not start again.")
-    else:
-        print("The web agent is not installed as a service.")
 
 
 def _gui(arguments) -> int:
