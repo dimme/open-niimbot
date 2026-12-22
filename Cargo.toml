@@ -5,6 +5,7 @@ edition = "2024"
 rust-version = "1.95"
 description = "Design and print labels on a Niimbot B1 over USB or Bluetooth"
 repository = "https://github.com/dimme/open-niimbot"
+license-file = "LICENSE"
 default-run = "open-niimbot"
 
 [dependencies]

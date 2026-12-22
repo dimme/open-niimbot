@@ -179,3 +179,16 @@ on the releases page.
 The protocol was worked out by the community. Thanks to
 [niimbluelib](https://github.com/MultiMote/niimbluelib) and the
 [niim.blue documentation](https://printers.niim.blue/).
+
+## License
+
+[MIT with the Commons Clause](LICENSE). In short:
+
+- Use it for free, also at work, and print as many labels as you like, also to sell.
+- Change it and share your version for free, with the license included.
+- To sell it, or a product or service that is mainly based on it, you need an
+  agreement first. [Open an issue](https://github.com/dimme/open-niimbot/issues) to
+  ask for one.
+
+The built-in Noto fonts have [their own license](assets/fonts/OFL.txt), and so do the
+libraries, which are listed in the downloads.
