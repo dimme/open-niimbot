@@ -4,6 +4,7 @@ import pytest
 import zxingcpp
 from PIL import Image
 
+from open_niimbot import render as render_module
 from open_niimbot.errors import LabelError
 from open_niimbot.label import Label, Text, encode_data_uri
 from open_niimbot.render import render, to_png
@@ -197,3 +198,15 @@ def test_round_corners():
     rounded = render(label({**box, "radius": 99}, width=20, height=10))
     assert not square.getpixel((0, 0)) and rounded.getpixel((0, 0))
     assert ink_box(rounded) == ink_box(square)
+
+
+def test_fonts_on_windows(monkeypatch):
+    fonts = ("arial", "arial bold", "times new roman italic", "consolas", "comic sans ms")
+    monkeypatch.setattr(render_module, "_windows_fonts", lambda: {name: name for name in fonts})
+    find = render_module._find_windows_font
+    assert find("sans", True, False) == "arial bold"
+    assert find("serif", False, True) == "times new roman italic"
+    assert find("monospace", True, False) == "consolas"  # no bold one, so the nearest
+    assert find("Comic Sans MS", False, False) == "comic sans ms"
+    assert find("Missing", True, False) == "arial bold"
+    assert find("Missing", True, True) is None

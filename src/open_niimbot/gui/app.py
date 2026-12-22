@@ -3,11 +3,12 @@
 from __future__ import annotations
 
 import copy
+import ctypes
 import sys
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, QTimer, Signal
-from PySide6.QtGui import QAction, QCloseEvent, QKeySequence
+from PySide6.QtGui import QAction, QCloseEvent, QIcon, QKeySequence
 from PySide6.QtWidgets import (
     QApplication,
     QDockWidget,
@@ -23,6 +24,7 @@ from PySide6.QtWidgets import (
 from .. import store
 from ..errors import NiimbotError, PrinterBusy
 from ..label import ELEMENT_TYPES, Element, Label
+from ..menu import ICONS
 from ..printer import find_ports, open_printer
 from .canvas import Canvas
 from .dialogs import DesignDialog, PrintDialog, PrinterDialog, TemplateDialog
@@ -424,6 +426,10 @@ def main() -> int:
     app = QApplication(sys.argv[:1])
     app.setApplicationName("OpenNiimbot")
     app.setDesktopFileName("open-niimbot")
+    app.setWindowIcon(QIcon(str(ICONS / ("icon.ico" if sys.platform == "win32" else "icon.svg"))))
+    if sys.platform == "win32":
+        # Otherwise the taskbar shows the icon of Python.
+        ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("OpenNiimbot")
     try:
         window = MainWindow()
     except NiimbotError as error:

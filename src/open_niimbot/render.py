@@ -7,9 +7,12 @@ from __future__ import annotations
 
 import io
 import math
+import os
 import subprocess
+import sys
 import warnings
 from functools import lru_cache
+from pathlib import Path
 
 import barcode as python_barcode
 import segno
@@ -59,7 +62,10 @@ def to_png(image: Image.Image) -> bytes:
 
 @lru_cache(maxsize=256)
 def find_font(family: str, bold: bool, italic: bool) -> tuple[str, int] | None:
-    """Locate a font file, using fontconfig where it exists."""
+    """Locate a font file, using the registry on Windows and fontconfig elsewhere."""
+    if sys.platform == "win32":
+        path = _find_windows_font(family, bold, italic)
+        return (path, 0) if path else None
     # fontconfig gives these characters a meaning in patterns.
     name = "".join(c for c in family if c not in "\\:,=-\0").strip() or "sans"
     pattern = f"{name}:weight={200 if bold else 80}:slant={100 if italic else 0}"
@@ -76,6 +82,42 @@ def find_font(family: str, bold: bool, italic: bool) -> tuple[str, int] | None:
         return path, int(index) & 0xFFFF
     except (OSError, ValueError, subprocess.SubprocessError):
         return None
+
+
+WINDOWS_FONTS = {"sans": "arial", "serif": "times new roman", "monospace": "consolas"}
+
+
+def _find_windows_font(family: str, bold: bool, italic: bool) -> str | None:
+    fonts = _windows_fonts()
+    style = " bold" * bold + " italic" * italic
+    family = family.lower()
+    family = WINDOWS_FONTS.get(family, family)
+    for name in (family + style, family, "arial" + style):
+        if name in fonts:
+            return fonts[name]
+    return None
+
+
+@lru_cache(maxsize=1)
+def _windows_fonts() -> dict[str, str]:
+    """Return the font files by name, such as "arial bold italic"."""
+    import winreg
+
+    folder = Path(os.environ.get("WINDIR", "C:/Windows")) / "Fonts"
+    fonts = {}
+    for root in (winreg.HKEY_LOCAL_MACHINE, winreg.HKEY_CURRENT_USER):
+        try:
+            key = winreg.OpenKey(root, r"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts")
+        except OSError:
+            continue
+        with key:
+            for index in range(winreg.QueryInfoKey(key)[1]):
+                title, file, _ = winreg.EnumValue(key, index)
+                # A collection lists its fonts as "One & Two (TrueType)". Only the
+                # first can be used, as the others need their place in the file.
+                name = title.partition(" (")[0].partition(" & ")[0].lower()
+                fonts[name] = str(folder / str(file))  # an absolute path stays as it is
+    return fonts
 
 
 @lru_cache(maxsize=512)

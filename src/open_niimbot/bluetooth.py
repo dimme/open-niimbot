@@ -228,18 +228,21 @@ class _Lock:
             time.sleep(0.1)
 
     def _try(self) -> bool:
-        try:
-            if sys.platform == "win32":
-                import msvcrt
+        if sys.platform == "win32":
+            import msvcrt
 
-                self._file.seek(0)
+            self._file.seek(0)
+            try:
                 msvcrt.locking(self._file.fileno(), msvcrt.LK_NBLCK, 1)
-            else:
-                import fcntl
+            except OSError:  # the error code differs between systems
+                return False
+        else:
+            import fcntl
 
+            try:
                 fcntl.flock(self._file, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except (BlockingIOError, PermissionError):
-            return False
+            except BlockingIOError:
+                return False
         return True
 
     def release(self) -> None:

@@ -4,11 +4,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
 
-from . import __version__, gallery, store
+from . import __version__, gallery, menu, store
 from .errors import BluetoothUnavailable, LabelError, NiimbotError
 from .label import QR, Barcode, Label, Picture, Text, encode_data_uri
 from .printer import find_ports, open_printer
@@ -113,6 +114,10 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("--printer", help="serial port, bt:NAME, or 'auto'")
 
     add("gui", _gui, "Open the label designer.")
+    applications = commands.add_parser("menu", help="Put the app in the applications menu.")
+    group = applications.add_subparsers(metavar="ACTION", required=True)
+    add("add", _menu_add, "Add the app to the applications menu, or Start menu.", to=group)
+    add("remove", _menu_remove, "Remove the app from the menu.", to=group)
     return parser
 
 
@@ -361,6 +366,16 @@ def _config(arguments) -> None:
     print(f"Label size  {config.width:g}x{config.height:g} mm")
     print(f"Printer     {config.printer or 'auto'}")
     print(f"Files       {store.config_dir()}")
+
+
+def _menu_add(arguments) -> None:
+    if not importlib.util.find_spec("PySide6"):
+        raise NiimbotError("The app needs PySide6. Install again with the [gui] extra.")
+    print(f"Added {menu.add()}")
+
+
+def _menu_remove(arguments) -> None:
+    print("Removed the app from the menu." if menu.remove() else "The app was not in the menu.")
 
 
 def _gui(arguments) -> int:

@@ -1,6 +1,6 @@
 import os
+import sys
 import threading
-import tty
 
 import pytest
 from PIL import Image, ImageDraw
@@ -123,6 +123,8 @@ class PtyPrinter:
 
     def __enter__(self):
         self.device = SimulatedPrinter()
+        import tty
+
         self.master, slave = os.openpty()
         tty.setraw(slave)
         self.port, self.slave, self.running = os.ttyname(slave), slave, True
@@ -146,6 +148,7 @@ class PtyPrinter:
         os.close(self.slave)
 
 
+@pytest.mark.skipif(sys.platform == "win32", reason="needs a Unix terminal")
 def test_printing_and_locking_over_a_serial_port():
     with PtyPrinter() as pty:
         with open_printer(pty.port) as printer:

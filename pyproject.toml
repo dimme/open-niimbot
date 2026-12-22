@@ -30,7 +30,7 @@ open-niimbot-gui = "open_niimbot.gui.app:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-open_niimbot = ["designs/*/*.json"]
+open_niimbot = ["designs/*/*.json", "gui/icon.*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

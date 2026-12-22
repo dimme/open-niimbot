@@ -10,17 +10,25 @@ everywhere, previews included.
 
 ## Install
 
-Needs Python 3.11 or newer. Developed and tested on Linux.
+You need Python 3.11 or newer and [pipx](https://pipx.pypa.io/stable/installation/).
+In the folder of this project, on Linux and on Windows:
 
 ```sh
-pipx install '.[gui]'          # leave out [gui] if you only want the command line
-open-niimbot status            # the printer must be switched on
+pipx install ".[gui]"          # leave out [gui] if you only want the command line
+open-niimbot menu add          # put the app in the applications menu, or Start menu
 open-niimbot config --size 50x30
+open-niimbot status            # the printer must be switched on
 ```
 
-Optional, in `packaging/`: a udev rule (faster start after plugging in, no
-`dialout` group needed) and a menu entry
-(`cp packaging/open-niimbot.desktop ~/.local/share/applications/`).
+If `open-niimbot` is not found, run `pipx ensurepath` and open a new terminal. To
+update, run the first command again with `--force`. To uninstall, run
+`open-niimbot menu remove` and then `pipx uninstall open-niimbot`.
+
+Developed and tested on Linux. On Windows, only the parts that do not need a
+printer have been tested, under Wine.
+
+Optional on Linux: the udev rule in `packaging/`, for a faster start after plugging
+in the USB cable, without joining the `dialout` group.
 
 ## Command line
 
@@ -51,22 +59,32 @@ tins, tools and more. [See them all](docs/designs.png).
 open-niimbot designs                           # list them, with their fields
 open-niimbot designs cables --preview all.png  # see what they look like
 open-niimbot print jar --set name=Flour --set note="Best before 08/2027"
+open-niimbot print window-key --csv keys.csv   # a tag for every key in a list
+```
+
+For the last one, `keys.csv` has the fields on the first line and a key on each other:
+
+```
+room,window
+Kitchen,Left window
+Bedroom,Balcony door
 ```
 
 In the app, choose *File > New from design*, change what you like, and save it as
 a template of your own. A template with the same name as a design is used instead.
 
 They fit 50x30 mm labels, except `parcel` and `binder-spine`, which are 50x80 mm.
-`network-cable`, `power-cable` and `key-tag-folded` are folded at the marks, around
-the cable or key ring. `spices` is two labels, to cut apart. In `wifi`, write a
-backslash before any `\`, `;`, `,`, `"` or `:` in the name or password.
+`network-cable`, `power-cable`, `key-tag-folded` and `window-key` are folded at the
+marks, around the cable or key ring. `spices` is two labels, to cut apart. In
+`wifi`, write a backslash before any `\`, `;`, `,`, `"` or `:` in the name or
+password.
 
 ## Desktop app
 
-`open-niimbot gui`. Click to add things, drag to move, drag the blue corner to
-resize (hold Alt for fine steps). Write `{name}` in a text, QR code or barcode to
-make a field that is filled in for each print. The pink edges on 50 mm labels are
-outside the 48 mm print head and stay blank.
+Start it from the menu or with `open-niimbot gui`. Click to add things, drag to
+move, drag the blue corner to resize (hold Alt for fine steps). Write `{name}` in a
+text, QR code or barcode to make a field that is filled in for each print. The pink
+edges on 50 mm labels are outside the 48 mm print head and stay blank.
 
 ## USB or Bluetooth
 
