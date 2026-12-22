@@ -40,19 +40,28 @@ jobs:
         run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
       - name: Test
         run: cargo test --locked
-      - name: Build
-        if: matrix.system != 'linux'
-        run: cargo build --locked --release --target ${{ matrix.target }}
-      - name: Build for older Linux systems too
+      - name: Build for Windows
+        if: matrix.system == 'windows'
+        run: |
+          cargo build --locked --release --target ${{ matrix.target }}
+          mkdir programs
+          cp target/${{ matrix.target }}/release/open-niimbot{,-gui}.exe programs
+      # The command is fully static. The app cannot be, since it has to load the
+      # graphics drivers of the system, so it is built for old systems too.
+      - name: Build for Linux
         if: matrix.system == 'linux'
         run: |
           python3 -m venv ~/zig
           ~/zig/bin/pip install cargo-zigbuild ziglang
-          PATH=~/zig/bin:$PATH cargo zigbuild --locked --release --target ${{ matrix.target }}.2.28
+          export PATH=~/zig/bin:$PATH
+          rustup target add x86_64-unknown-linux-musl
+          cargo zigbuild --locked --release --target x86_64-unknown-linux-musl --bin open-niimbot
+          cargo zigbuild --locked --release --target ${{ matrix.target }}.2.28 --bin open-niimbot-gui
+          mkdir programs
+          cp target/x86_64-unknown-linux-musl/release/open-niimbot programs
+          cp target/${{ matrix.target }}/release/open-niimbot-gui programs
       - name: Package
-        run: >-
-          packaging/package.sh ${{ matrix.system }} ${{ matrix.target }}
-          target/${{ matrix.target }}/release
+        run: packaging/package.sh ${{ matrix.system }} ${{ matrix.target }} programs
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.system }}

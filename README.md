@@ -30,8 +30,9 @@ one themselves. If the terminal cannot find `open-niimbot` after that, log out a
 printer on USB, copy `70-niimbot.rules` to `/etc/udev/rules.d/` and plug the cable in
 again, or join the `dialout` group.
 
-It runs on systems with glibc 2.28 or newer, such as Debian 11, Ubuntu 20.04 and
-Fedora, but not on Alpine. If the window does not open, install what is missing:
+The command line runs on any distribution. The app needs glibc 2.28 or newer, such as
+in Debian 11, Ubuntu 20.04 and Fedora, but not Alpine, and the graphics libraries that
+desktops have. If its window does not open, install what is missing:
 
 ```sh
 # Debian and Ubuntu

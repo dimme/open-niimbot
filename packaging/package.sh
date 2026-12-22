@@ -9,6 +9,29 @@ case $system in macos) machine=universal ;; *) machine=x86_64 ;; esac
 name=open-niimbot-$version-$system-$machine
 folder=dist/$name
 
+fail() {
+    echo "$1" >&2
+    exit 1
+}
+
+# People should not have to install anything first.
+case $system in
+linux)
+    needs() { readelf -d "$programs/$1" | sed -n 's/.*(NEEDED).*\[\(.*\)\]/\1/p'; }
+    [ -z "$(needs open-niimbot)" ] || fail "open-niimbot is not static: $(needs open-niimbot)"
+    # The parts of the C library, which every system has.
+    others=$(needs open-niimbot-gui | grep -vE '^(lib(c|m|dl|rt|pthread)|ld-linux-x86-64)\.so' || true)
+    [ -z "$others" ] || fail "open-niimbot-gui needs $others"
+    ;;
+windows)
+    for program in "$programs"/*.exe; do
+        if grep -qaiE '(vcruntime|msvcp|libgcc_s|libstdc|libwinpthread)[a-z0-9_+-]*\.dll' "$program"; then
+            fail "$program needs a runtime that is not part of Windows"
+        fi
+    done
+    ;;
+esac
+
 rm -rf "$folder" "$folder".*
 mkdir -p "$folder"
 cp README.md "$folder"

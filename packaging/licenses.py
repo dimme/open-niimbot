@@ -24,6 +24,11 @@ for package in packages:
     files = [f for f in files if f.name.upper().startswith(("LICEN", "COPYING", "NOTICE"))]
     for text in {f.read_text("utf-8", "replace").strip() for f in files} or {f"See {package['repository'] or 'https://crates.io/crates/' + package['name']}"}:
         texts[text].append(name)
+if "linux" in target:
+    # The C library inside the command.
+    copyright = "Copyright © 2005-2020 Rich Felker, et al."
+    mit = next(text for text in texts if text.startswith("Permission is hereby granted"))
+    texts[f"{copyright}\n\n{mit}"].append("musl (MIT)")
 sys.stdout.reconfigure(encoding="utf-8", newline="\n")
 print("OpenNiimbot contains these libraries.")
 for text, names in sorted(texts.items(), key=lambda item: item[1]):
