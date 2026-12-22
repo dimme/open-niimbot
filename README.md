@@ -41,18 +41,21 @@ sudo dnf install libX11 libXcursor libXi libX11-xcb libxkbcommon-x11 libglvnd-eg
 and choose *File > Add to applications menu* to get it in the Start menu. Windows may
 warn that it does not know the program: choose *More info > Run anyway*.
 
-**macOS** 11 or newer. Drag *OpenNiimbot* to *Applications*. The app is not registered
-with Apple, so macOS stops the first start. Allow it under *System Settings > Privacy &
-Security > Open Anyway*. For the command line, run
-`xattr -d com.apple.quarantine open-niimbot` once. macOS asks for permission to use
-Bluetooth, on the command line in the name of your terminal.
+**macOS** 11 or newer. There is no download, but you can build it yourself. Install
+[Rust](https://rustup.rs), then run this in a copy of this project:
+
+```sh
+cargo install --path .
+open-niimbot gui
+```
+
+macOS asks for permission to use Bluetooth, in the name of your terminal.
 
 To uninstall, run `open-niimbot menu remove` and delete the programs. Settings and
 templates are in the folder that `open-niimbot config` shows.
 
 Developed and tested on Linux with a real printer. The Windows programs have only been
-tested without a printer, under Wine. The macOS ones have only been tested by the
-automatic tests.
+tested without a printer. On macOS only the automatic tests have run.
 
 ## Command line
 
@@ -169,12 +172,12 @@ To make a release, set the version in `Cargo.toml`, commit, and push a tag with 
 same number:
 
 ```sh
-git tag v0.2.0
-git push origin main v0.2.0
+git tag v0.2.1
+git push origin main v0.2.1
 ```
 
-GitHub then builds and tests the programs for Linux, Windows and macOS and puts them
-on the releases page.
+GitHub then builds and tests the programs for Linux and Windows and puts them on the
+releases page.
 
 The protocol was worked out by the community. Thanks to
 [niimbluelib](https://github.com/MultiMote/niimbluelib) and the
