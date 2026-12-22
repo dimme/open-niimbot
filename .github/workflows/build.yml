@@ -1,0 +1,95 @@
+# Tests every change. A tag such as v0.2.0 also makes a release with programs
+# for Linux, Windows and macOS. Start it by hand to get them without a release.
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux, runner: ubuntu-latest, target: x86_64-unknown-linux-gnu }
+          - { system: windows, runner: windows-latest, target: x86_64-pc-windows-msvc }
+          - { system: macos, runner: macos-latest, target: aarch64-apple-darwin }
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt
+          rustup default stable
+          rustup target add ${{ matrix.target }}
+      - uses: Swatinem/rust-cache@v2
+      - name: Check the version
+        if: github.ref_type == 'tag'
+        run: grep -qx "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
+      - name: Check the code
+        if: matrix.system == 'linux'
+        run: cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings
+      - name: Test
+        run: cargo test --locked
+      - name: Build
+        if: matrix.system != 'linux'
+        run: cargo build --locked --release --target ${{ matrix.target }}
+      - name: Build for older Linux systems too
+        if: matrix.system == 'linux'
+        run: |
+          python3 -m venv ~/zig
+          ~/zig/bin/pip install cargo-zigbuild ziglang
+          PATH=~/zig/bin:$PATH cargo zigbuild --locked --release --target ${{ matrix.target }}.2.28
+      - name: Build for Macs with an Intel chip too
+        if: matrix.system == 'macos'
+        run: |
+          rustup target add x86_64-apple-darwin
+          cargo build --locked --release --target x86_64-apple-darwin
+          mkdir -p target/universal
+          for program in open-niimbot open-niimbot-gui; do
+            lipo -create -output "target/universal/$program" \
+              "target/${{ matrix.target }}/release/$program" \
+              "target/x86_64-apple-darwin/release/$program"
+          done
+      - name: Package
+        run: >-
+          packaging/package.sh ${{ matrix.system }} ${{ matrix.target }}
+          ${{ matrix.system == 'macos' && 'target/universal'
+          || format('target/{0}/release', matrix.target) }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.system }}
+          path: dist/open-niimbot-*
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag' && github.event_name == 'push'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd dist
+          sha256sum open-niimbot-* > SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --generate-notes open-niimbot-* SHA256SUMS

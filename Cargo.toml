@@ -1,0 +1,50 @@
+[package]
+name = "open-niimbot"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.95"
+description = "Design and print labels on a Niimbot B1 over USB or Bluetooth"
+repository = "https://github.com/dimme/open-niimbot"
+default-run = "open-niimbot"
+
+[dependencies]
+base64 = "0.22"
+btleplug = "0.13"
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+ctrlc = "3"
+eframe = { version = "0.38", default-features = false, features = ["accesskit", "clipboard", "glow", "system_fonts", "wayland", "x11"] }
+fontdb = "0.24"
+futures-util = { version = "0.3", default-features = false }
+harfrust = "0.16"
+image = { version = "0.25", default-features = false, features = ["bmp", "gif", "jpeg", "png", "webp"] }
+include_dir = "0.7"
+indexmap = { version = "2", features = ["serde"] }
+png = "0.18"
+qrcodegen = "1.8"
+rfd = { version = "0.18", default-features = false, features = ["xdg-portal", "wayland"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+serialport = { version = "4.10", default-features = false }
+skrifa = "0.50"
+tokio = { version = "1", features = ["net", "rt-multi-thread", "time"] }
+unicode-bidi = "0.3"
+zeno = "0.3"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# Built in, so that the programs run on any distribution.
+dbus = { version = "0.9", features = ["vendored"] }
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[dev-dependencies]
+egui_kittest = "0.38"
+rxing = { version = "0.9", default-features = false, features = ["decoders", "encoding_rs", "multi_barcode_readers", "oned", "qrcode"] }
+tempfile = "3"
+
+[profile.release]
+lto = "thin"
+strip = true

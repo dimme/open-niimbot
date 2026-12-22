@@ -10,25 +10,49 @@ everywhere, previews included.
 
 ## Install
 
-You need Python 3.11 or newer and [pipx](https://pipx.pypa.io/stable/installation/).
-In the folder of this project, on Linux and on Windows:
+Download the file for your system from the
+[releases page](https://github.com/dimme/open-niimbot/releases) and unpack it. There
+is usually nothing else to install. It holds two programs, `open-niimbot` for the command
+line and `open-niimbot-gui` for the app. Keep them together in one folder.
+
+**Linux** (64-bit PC). Put them where the terminal finds them, and add the app to the
+applications menu:
 
 ```sh
-pipx install ".[gui]"          # leave out [gui] if you only want the command line
-open-niimbot menu add          # put the app in the applications menu, or Start menu
-open-niimbot config --size 50x30
-open-niimbot status            # the printer must be switched on
+install -D -t ~/.local/bin open-niimbot open-niimbot-gui
+~/.local/bin/open-niimbot menu add
 ```
 
-If `open-niimbot` is not found, run `pipx ensurepath` and open a new terminal. To
-update, run the first command again with `--force`. To uninstall, run
-`open-niimbot menu remove` and then `pipx uninstall open-niimbot`.
+If the terminal cannot find `open-niimbot` after that, log out and in again. For a
+printer on USB, copy `70-niimbot.rules` to `/etc/udev/rules.d/` and plug the cable in
+again, or join the `dialout` group.
 
-Developed and tested on Linux. On Windows, only the parts that do not need a
-printer have been tested, under Wine.
+It runs on systems with glibc 2.28 or newer, such as Debian 11, Ubuntu 20.04 and
+Fedora, but not on Alpine. If the window does not open, install what is missing:
 
-Optional on Linux: the udev rule in `packaging/`, for a faster start after plugging
-in the USB cable, without joining the `dialout` group.
+```sh
+# Debian and Ubuntu
+sudo apt install libx11-6 libxcursor1 libxi6 libx11-xcb1 libxkbcommon-x11-0 libgl1 libegl1 libwayland-egl1
+# Fedora
+sudo dnf install libX11 libXcursor libXi libX11-xcb libxkbcommon-x11 libglvnd-egl libwayland-egl
+```
+
+**Windows** (64-bit). Move the folder to where it can stay, open `open-niimbot-gui.exe`
+and choose *File > Add to applications menu* to get it in the Start menu. Windows may
+warn that it does not know the program: choose *More info > Run anyway*.
+
+**macOS** 11 or newer. Drag *OpenNiimbot* to *Applications*. The app is not registered
+with Apple, so macOS stops the first start. Allow it under *System Settings > Privacy &
+Security > Open Anyway*. For the command line, run
+`xattr -d com.apple.quarantine open-niimbot` once. macOS asks for permission to use
+Bluetooth, on the command line in the name of your terminal.
+
+To uninstall, run `open-niimbot menu remove` and delete the programs. Settings and
+templates are in the folder that `open-niimbot config` shows.
+
+Developed and tested on Linux with a real printer. The Windows programs have only been
+tested without a printer, under Wine. The macOS ones have only been tested by the
+automatic tests.
 
 ## Command line
 
@@ -119,21 +143,38 @@ faster, since the search stops as soon as the printer is found.
   at startup, after printing and with *Printer > Check printer now*.
 - A missing field is an error, never a half-empty label. Pass an empty value to
   leave something blank on purpose.
+- Labels look the same on every computer: *sans*, *serif* and *monospace* are fonts
+  that come with the programs. Fonts of your computer can be used too.
 - Text uses one font at a time. For names in, say, Chinese or Arabic script,
   choose a font that has those characters.
 
 ## Development
 
+You need [Rust](https://rustup.rs) and, on Linux, a C compiler.
+
 ```sh
-python3 -m venv .venv && .venv/bin/pip install -e '.[gui,test]'
-.venv/bin/pytest -n auto       # uses a simulated printer, never real labels
+cargo run -- status                         # the command line
+cargo run --bin open-niimbot-gui            # the app
+cargo test                                  # uses a simulated printer, never real labels
+cargo install --path .                      # install both programs
 ```
 
-`protocol.py` has the wire format, `printer.py` the print sequence and USB,
-`bluetooth.py` the Bluetooth connection, `label.py` the label model, `render.py`
-the drawing. `cli.py` and `gui/` sit on top. `designs/` has the ready-made designs:
-to add one, export it from the app into a category folder. Then update the picture
-with `open-niimbot designs --preview docs/designs.png`.
+`protocol.rs` has the wire format, `printer.rs` the print sequence, `serial.rs` and
+`bluetooth.rs` the connections, `label.rs` the label model, `render.rs` the drawing.
+`cli.rs` and `gui/` sit on top. `assets/designs/` has the ready-made designs: to add
+one, export it from the app into a category folder. Then update the picture with
+`cargo run -- designs --preview docs/designs.png`.
+
+To make a release, set the version in `Cargo.toml`, commit, and push a tag with the
+same number:
+
+```sh
+git tag v0.2.0
+git push origin main v0.2.0
+```
+
+GitHub then builds and tests the programs for Linux, Windows and macOS and puts them
+on the releases page.
 
 The protocol was worked out by the community. Thanks to
 [niimbluelib](https://github.com/MultiMote/niimbluelib) and the
