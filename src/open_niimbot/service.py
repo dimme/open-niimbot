@@ -1,0 +1,62 @@
+"""Runs the web agent in the background with a systemd user service."""
+
+from __future__ import annotations
+
+import os
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from .errors import NiimbotError
+
+UNIT = "open-niimbot.service"
+
+
+def unit_path() -> Path:
+    base = os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config"
+    return Path(base) / "systemd/user" / UNIT
+
+
+def unit_text() -> str:
+    python = sys.executable.replace("%", "%%").replace('"', '\\"')
+    return f"""[Unit]
+Description=Open Niimbot web agent
+
+[Service]
+ExecStart="{python}" -m open_niimbot serve
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target
+"""
+
+
+def _systemctl(*arguments: str) -> subprocess.CompletedProcess:
+    if not shutil.which("systemctl"):
+        raise NiimbotError(
+            "Background start needs systemd. Add 'open-niimbot serve' to your startup programs."
+        )
+    return subprocess.run(["systemctl", "--user", *arguments], capture_output=True, text=True)
+
+
+def install() -> None:
+    _systemctl("--version")
+    path = unit_path()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(unit_text(), "utf-8")
+    for command in (["daemon-reload"], ["enable", UNIT], ["restart", UNIT]):
+        result = _systemctl(*command)
+        if result.returncode:
+            raise NiimbotError(f"systemctl {command[0]} failed: {result.stderr.strip()}")
+
+
+def uninstall() -> None:
+    _systemctl("disable", "--now", UNIT)
+    unit_path().unlink(missing_ok=True)
+    _systemctl("daemon-reload")
+
+
+def is_installed() -> bool:
+    return unit_path().exists()

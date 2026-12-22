@@ -1,1 +1,1 @@
-# open-niimbot
+# OpenNiimbot
