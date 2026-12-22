@@ -67,7 +67,10 @@ open-niimbot web allow https://shop.example.com   # the site that may print
 open-niimbot service install                      # run the agent at every login
 ```
 
-Or use the *Websites* menu in the app. To run it in a terminal instead:
+To undo these: `open-niimbot service uninstall` and `open-niimbot web deny ADDRESS`.
+Uninstall the service before removing OpenNiimbot itself.
+
+Or use the *Websites* menu in the app. To run the agent in a terminal instead:
 `open-niimbot serve`.
 
 **In the website**, copy `web/open-niimbot.js` (plain JavaScript, no

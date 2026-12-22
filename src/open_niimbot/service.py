@@ -41,21 +41,31 @@ def _systemctl(*arguments: str) -> subprocess.CompletedProcess:
     return subprocess.run(["systemctl", "--user", *arguments], capture_output=True, text=True)
 
 
+def _run(*arguments: str) -> None:
+    result = _systemctl(*arguments)
+    if result.returncode:
+        raise NiimbotError(f"systemctl {arguments[0]} failed: {result.stderr.strip()}")
+
+
 def install() -> None:
     _systemctl("--version")
     path = unit_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(unit_text(), "utf-8")
-    for command in (["daemon-reload"], ["enable", UNIT], ["restart", UNIT]):
-        result = _systemctl(*command)
-        if result.returncode:
-            raise NiimbotError(f"systemctl {command[0]} failed: {result.stderr.strip()}")
+    _run("daemon-reload")
+    _run("enable", UNIT)
+    _run("restart", UNIT)
 
 
-def uninstall() -> None:
-    _systemctl("disable", "--now", UNIT)
+def uninstall() -> bool:
+    """Stop and remove the service. Returns False if it was not installed."""
+    if not is_installed():
+        return False
+    # If this fails the unit file stays, so that uninstalling can be retried.
+    _run("disable", "--now", UNIT)
     unit_path().unlink(missing_ok=True)
-    _systemctl("daemon-reload")
+    _run("daemon-reload")
+    return True
 
 
 def is_installed() -> bool:

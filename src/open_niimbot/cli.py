@@ -373,8 +373,10 @@ def _service_install(arguments) -> None:
 
 
 def _service_uninstall(arguments) -> None:
-    service.uninstall()
-    print("The web agent is stopped and will not start again.")
+    if service.uninstall():
+        print("The web agent is stopped and will not start again.")
+    else:
+        print("The web agent is not installed as a service.")
 
 
 def _gui(arguments) -> int:
