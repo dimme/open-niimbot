@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OpenNiimbot
+Comment=Design and print labels
+Exec=open-niimbot-gui
+Icon=printer
+Categories=Office;
+Keywords=label;niimbot;barcode;qr;

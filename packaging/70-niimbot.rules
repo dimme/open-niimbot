@@ -1,0 +1,7 @@
+# Keeps ModemManager from probing Niimbot printers as if they were modems, and
+# gives the logged-in user access without joining the dialout group.
+#
+#   sudo cp packaging/70-niimbot.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload && sudo udevadm trigger
+SUBSYSTEM=="tty", ATTRS{idVendor}=="3513", ENV{ID_MM_DEVICE_IGNORE}="1", ENV{ID_MM_PORT_IGNORE}="1", TAG+="uaccess"
+SUBSYSTEM=="usb", ATTR{idVendor}=="3513", ENV{ID_MM_DEVICE_IGNORE}="1"

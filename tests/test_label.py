@@ -110,6 +110,12 @@ def test_barcodes_scan(kind, data, expected):
     assert scan(render(label(element))) == [expected]
 
 
+def test_barcodes_scan_even_inside_a_tight_box():
+    area = {"x": 4, "y": 5, "w": 42, "h": 12}
+    frame = {"type": "rect", **area}
+    assert scan(render(label(frame, {"type": "barcode", "data": "B1-TEST", **area}))) == ["B1-TEST"]
+
+
 @pytest.mark.parametrize(
     "element",
     [

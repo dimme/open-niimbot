@@ -6,6 +6,7 @@ Previews and prints both use this, so what you see is what comes out.
 from __future__ import annotations
 
 import io
+import math
 import subprocess
 import warnings
 from functools import lru_cache
@@ -22,6 +23,7 @@ DPI = 203
 DOTS_PER_MM = 8  # 203 dpi is 7.99 dots per mm
 MIN_POINTS = 4
 MAX_IMAGE_PIXELS = 50_000_000
+QUIET_MODULES = 10  # blank margin that scanners need beside a barcode
 WHITE, BLACK = 1, 0
 
 
@@ -178,7 +180,7 @@ def _draw_qr(element: QR, box: tuple[int, int]) -> Image.Image | None:
     if scale < 1:
         raise LabelError(
             f"The QR code is too small for its content. Make it at least "
-            f"{size / DOTS_PER_MM:.0f} mm wide, or shorten the content."
+            f"{math.ceil(size / DOTS_PER_MM)} mm wide, or shorten the content."
         )
     code_image = Image.new("1", (size, size), WHITE)
     code_image.putdata([BLACK if dark else WHITE for row in matrix for dark in row])
@@ -200,11 +202,12 @@ def _draw_barcode(element: Barcode, box: tuple[int, int]) -> Image.Image | None:
     except (BarcodeError, ValueError, KeyError, IndexError) as error:
         detail = str(error) or "unsupported content"
         raise LabelError(f"Invalid {element.format} barcode {element.data!r}: {detail}") from error
-    module = width // len(bars)
+    needed = len(bars) + 2 * QUIET_MODULES
+    module = width // needed
     if module < 1:
         raise LabelError(
             f"The barcode is too narrow for {element.data!r}. "
-            f"Make it at least {len(bars) / DOTS_PER_MM:.0f} mm wide."
+            f"Make it at least {math.ceil(needed / DOTS_PER_MM)} mm wide."
         )
     image = Image.new("1", box, WHITE)
     draw = ImageDraw.Draw(image)

@@ -228,7 +228,7 @@ class Label:
             raise LabelError("A label must be a JSON object.")
         data = dict(data)
         if data.pop("version", FORMAT_VERSION) != FORMAT_VERSION:
-            raise LabelError("This label was made with a newer version of Open Niimbot.")
+            raise LabelError("This label was made with a newer version of OpenNiimbot.")
         elements = data.pop("elements", [])
         samples = data.pop("samples", {})
         if not isinstance(elements, list) or not isinstance(samples, dict):

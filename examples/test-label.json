@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "density": 3,
+  "label_type": "gaps",
+  "samples": {},
+  "elements": [
+    {"type": "rect", "x": 2, "y": 2, "w": 46, "h": 26, "thickness": 0.25},
+    {"type": "text", "x": 4, "y": 3.5, "w": 26, "h": 6, "text": "OpenNiimbot", "size": 12, "bold": true},
+    {"type": "text", "x": 4, "y": 9.5, "w": 26, "h": 5, "text": "åäö ÅÄÖ é ß € 0123", "size": 8},
+    {"type": "qr", "x": 32, "y": 3.5, "w": 14, "h": 14, "data": "https://example.com"},
+    {"type": "barcode", "x": 4, "y": 18, "w": 42, "h": 9, "data": "B1-TEST"}
+  ]
+}

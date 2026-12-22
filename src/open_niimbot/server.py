@@ -305,7 +305,7 @@ class Handler(BaseHTTPRequestHandler):
                 raise HttpError(404, "job_not_found", "There is no such print job.")
             self._send_json(job.to_dict())
         elif path == "/":
-            self._send(200, "text/plain; charset=utf-8", b"The Open Niimbot agent is running.\n")
+            self._send(200, "text/plain; charset=utf-8", b"The OpenNiimbot agent is running.\n")
         else:
             raise HttpError(404, "not_found", "There is nothing at this address.")
 
@@ -386,7 +386,7 @@ def serve(port: int, printer: str | None = None) -> None:
         raise NiimbotError(
             f"Could not listen on port {port}: {error.strerror}. Is the agent already running?"
         ) from error
-    print(f"Open Niimbot agent on http://127.0.0.1:{port} (Ctrl+C to stop)", flush=True)
+    print(f"OpenNiimbot agent on http://127.0.0.1:{port} (Ctrl+C to stop)", flush=True)
     origins = store.Config.load().allowed_origins
     print(f"Websites that may print: {', '.join(origins) or 'none yet'}", flush=True)
     with agent:

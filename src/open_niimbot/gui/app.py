@@ -204,7 +204,7 @@ class MainWindow(QMainWindow):
     def _update_state(self) -> None:
         self.undo_action.setEnabled(bool(self._undo))
         self.redo_action.setEnabled(bool(self._redo))
-        self.setWindowTitle(f"{self.name or 'New label'}[*] - Open Niimbot")
+        self.setWindowTitle(f"{self.name or 'New label'}[*] - OpenNiimbot")
         self.setWindowModified(self._current != self._saved)
 
     def _travel(self, source: list[str], target: list[str]) -> None:
@@ -278,7 +278,7 @@ class MainWindow(QMainWindow):
             action()
             return True
         except (NiimbotError, OSError) as error:
-            QMessageBox.warning(self, "Open Niimbot", str(error))
+            QMessageBox.warning(self, "OpenNiimbot", str(error))
             return False
 
     def _may_discard(self) -> bool:
@@ -382,12 +382,12 @@ class MainWindow(QMainWindow):
 
 def main() -> int:
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("Open Niimbot")
+    app.setApplicationName("OpenNiimbot")
     app.setDesktopFileName("open-niimbot")
     try:
         window = MainWindow()
     except NiimbotError as error:
-        QMessageBox.critical(None, "Open Niimbot", str(error))
+        QMessageBox.critical(None, "OpenNiimbot", str(error))
         return 1
     window.show()
     return app.exec()

@@ -1,7 +1,7 @@
 /**
  * Print labels from a website on the visitor's own Niimbot printer.
  *
- * The visitor runs the Open Niimbot agent (`open-niimbot serve`) and allows
+ * The visitor runs the OpenNiimbot agent (`open-niimbot serve`) and allows
  * this website once (`open-niimbot web allow https://your.site`).
  *
  *   import { OpenNiimbot } from "./open-niimbot.js";

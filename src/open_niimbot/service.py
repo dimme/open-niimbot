@@ -21,7 +21,7 @@ def unit_path() -> Path:
 def unit_text() -> str:
     python = sys.executable.replace("%", "%%").replace('"', '\\"')
     return f"""[Unit]
-Description=Open Niimbot web agent
+Description=OpenNiimbot web agent
 
 [Service]
 ExecStart="{python}" -m open_niimbot serve

@@ -382,6 +382,6 @@ def _gui(arguments) -> int:
         from .gui.app import main as gui_main
     except ImportError as error:
         raise NiimbotError(
-            f"The app needs PySide6 ({error}). Install it with: pip install 'open-niimbot[gui]'"
+            f"The app needs PySide6 ({error}). Install again with the [gui] extra, see README.md."
         ) from error
     return gui_main()
