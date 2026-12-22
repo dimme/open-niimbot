@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/icon.svg" alt="The OpenNiimbot logo" width="128"></p>
+
 # OpenNiimbot
 
 Design and print labels on a Niimbot B1, over USB or Bluetooth, in two ways:
@@ -23,7 +25,8 @@ install -D -t ~/.local/bin open-niimbot open-niimbot-gui
 ~/.local/bin/open-niimbot menu add
 ```
 
-If the terminal cannot find `open-niimbot` after that, log out and in again. For a
+This also shows the logo on the programs in GNOME Files, as Linux programs cannot hold
+one themselves. If the terminal cannot find `open-niimbot` after that, log out and in again. For a
 printer on USB, copy `70-niimbot.rules` to `/etc/udev/rules.d/` and plug the cable in
 again, or join the `dialout` group.
 

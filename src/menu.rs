@@ -90,6 +90,7 @@ mod system {
                 .map_err(|error| Error::file(&path, error))?;
         }
         refresh();
+        show_icon(program, true);
         Ok(entry)
     }
 
@@ -97,6 +98,9 @@ mod system {
         let found = delete(&entry_path())?;
         delete(&icon_path())?;
         refresh();
+        if let Ok(program) = super::program() {
+            show_icon(&program, false);
+        }
         Ok(found)
     }
 
@@ -120,6 +124,24 @@ mod system {
              Keywords=label;niimbot;barcode;qr;printer;\n\
              StartupWMClass=open-niimbot\n"
         )
+    }
+
+    /// Show the icon on the programs themselves in the file manager.
+    ///
+    /// Programs cannot hold an icon on Linux, but GNOME and some others remember one.
+    fn show_icon(program: &Path, show: bool) {
+        const NAME: &str = "metadata::custom-icon-name";
+        for file in [program.to_owned(), program.with_file_name("open-niimbot")] {
+            let mut command = Command::new("gio");
+            command.arg("set").stdout(Stdio::null()).stderr(Stdio::null());
+            if show {
+                command.arg(file).args([NAME, "open-niimbot"]);
+            } else {
+                command.args(["-t", "unset"]).arg(file).arg(NAME);
+            }
+            // It is fine if the desktop has nothing like this.
+            let _ = command.status();
+        }
     }
 
     /// Tell desktops that keep an index. Most notice changes by themselves.

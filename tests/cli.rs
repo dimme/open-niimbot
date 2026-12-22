@@ -24,6 +24,8 @@ impl Home {
         let mut command = Command::new(env!("CARGO_BIN_EXE_open-niimbot"));
         command.args(arguments).stdin(Stdio::null());
         command.env("OPEN_NIIMBOT_CONFIG", self.path("config"));
+        // Keeps the tests away from what the desktop remembers about files.
+        command.env("DBUS_SESSION_BUS_ADDRESS", "disabled:").env("GIO_USE_VFS", "local");
         command.env("XDG_DATA_HOME", self.path("share")).env("APPDATA", self.path("Roaming"));
         command
     }
