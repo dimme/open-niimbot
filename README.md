@@ -74,8 +74,8 @@ In the app, choose *File > New from design*, change what you like, and save it a
 a template of your own. A template with the same name as a design is used instead.
 
 They fit 50x30 mm labels, except `parcel` and `binder-spine`, which are 50x80 mm.
-`network-cable`, `power-cable`, `key-tag-folded` and `window-key` are folded at the
-marks, around the cable or key ring. `spices` is two labels, to cut apart. In
+`network-cable`, `power-cable`, `key-tag-folded`, `door-key` and `window-key` are
+folded at the marks, around the cable or key ring. `spices` is two labels, to cut apart. In
 `wifi`, write a backslash before any `\`, `;`, `,`, `"` or `:` in the name or
 password.
 

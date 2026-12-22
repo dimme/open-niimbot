@@ -110,7 +110,7 @@ def test_new_from_design(window, monkeypatch):
 
     monkeypatch.setattr(DesignDialog, "exec", choose)
     window.new_from_design()
-    assert window.label == gallery.load("key-cabinet")
+    assert window.label == gallery.load(gallery.categories()["keys"][0])
     assert window.name is None  # saving asks for a name
     assert not window._problem.text()
 
