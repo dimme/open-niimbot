@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6, "radius": 2},
+    {"type": "image", "x": 3.5, "y": 4.5, "w": 13, "h": 21, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAACgAQAAAAC6E3ZjAAABTklEQVR42u2UMW7DMAxFH1mj0VR47Kgj9Ai+WZyb+SgeM2pMAcPsIMmSY7UFCiRTMwQPH58URZEGgDMAyv1vPeg6ArIC9DsdQJejH6C7tXUX2no/H/UB8BOAP/iH8Vj/tJX/ce+P5R/P1SSoh1UAGKJU8htDiR194akvPLvC167wooVXGTfOSQPAeQZCdMakkWNSLcbEt67wrv9Ls7fpMdRlVZLu6thQuK/1uZ0zPsxRT73qchM1VWXAS7qjtWdA1rb+7YzV56Z520zdL/NWx1azd630z6leCeAUVDK7xt0fyWOi/g+xQyL/g8cnGvY7ZWGDvd/lUUKrh9Ac3YEiuVVoXqgeNA+JByUdPACWDjMLmoZTYtpXiH8KMgLv0WczcDYLmNkNxGIsJ3jb7hiq2XbypPf65+fzRcSZiPj9ztaeTV8eU0P9/dl9K8r+fgHKJVaVTeJJ4QAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 18, "y": 5, "w": 28.5, "h": 11, "text": "FRAGILE", "size": 19, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 18, "y": 17, "w": 28.5, "h": 9, "text": "Handle with care", "size": 11, "valign": "middle", "align": "center", "bold": true}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"company": "Example Company AB", "asset_id": "LAP-00142"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 6.5, "text": "PROPERTY OF", "size": 10, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 8.5, "w": 46, "h": 6.5, "text": "{company}", "valign": "middle", "align": "center", "bold": true},
+    {"type": "barcode", "x": 2, "y": 16, "w": 46, "h": 12.5, "data": "{asset_id}"}
+  ]
+}

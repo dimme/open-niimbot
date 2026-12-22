@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"location": "B-03-12"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2, "w": 46, "h": 14, "text": "{location}", "size": 30, "valign": "middle", "align": "center", "bold": true},
+    {"type": "barcode", "x": 2, "y": 17, "w": 46, "h": 11.5, "data": "{location}", "show_text": false}
+  ]
+}

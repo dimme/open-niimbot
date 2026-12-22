@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Drill 18 V, no. 2", "capacity": "4.0 Ah", "bought": "Mar 2027"},
+  "elements": [
+    {"type": "image", "x": 3, "y": 3, "w": 12, "h": 8, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABQAQAAAAC2JkOZAAAAn0lEQVR42u2VMQ7CMBAExwcFBZL9hDyBJ+RpeVqekicEiYICWIpU8V0QIhJQZMvRrnVnyWvEXEmS3SuoDuxSQXpgqGGWzEHAHLmC9TW8Rc5QO8k7HwtxI2umATDK3FWiOUcWz/wePKdJzQfxvSNKv99ogxtcD1NUAi8eQtafbzRV0OgriBW7G1j39khtcG/eeQBronipyQnsWMMWiL6eJz7zMMRU0uERAAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 17, "y": 2.5, "w": 31, "h": 9.5, "text": "{name}", "size": 13, "valign": "middle", "bold": true},
+    {"type": "line", "x": 2, "y": 14, "w": 46, "h": 0.4, "thickness": 0.4},
+    {"type": "text", "x": 2, "y": 15, "w": 22, "h": 4, "text": "Capacity", "size": 7.5, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 26, "y": 15, "w": 22, "h": 4, "text": "In use since", "size": 7.5, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 2, "y": 19, "w": 22, "h": 8.5, "text": "{capacity}", "size": 15, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 26, "y": 19, "w": 22, "h": 8.5, "text": "{bought}", "valign": "middle", "align": "center", "bold": true}
+  ]
+}

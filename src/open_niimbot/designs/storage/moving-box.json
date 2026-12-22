@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"room": "Kitchen", "contents": "Plates, glasses, cutlery", "number": "4", "total": "32"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 10.5, "text": "{room}", "size": 22, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 13, "w": 27, "h": 15, "text": "{contents}", "size": 11, "valign": "middle"},
+    {"type": "line", "x": 30.5, "y": 13.5, "w": 0.3, "h": 14.5},
+    {"type": "text", "x": 32, "y": 13, "w": 16.5, "h": 4, "text": "Box", "size": 8, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 32, "y": 16.8, "w": 16.5, "h": 7.5, "text": "{number}", "size": 16, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 32, "y": 24, "w": 16.5, "h": 4.3, "text": "of {total}", "size": 8, "valign": "middle", "align": "center"}
+  ]
+}

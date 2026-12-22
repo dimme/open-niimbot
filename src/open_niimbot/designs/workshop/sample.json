@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"sample_id": "S-2027-0142", "description": "Well water, 12 m", "date": "12 Jan 2027", "by": "AL"},
+  "elements": [
+    {"type": "barcode", "x": 2, "y": 2, "w": 46, "h": 11, "data": "{sample_id}"},
+    {"type": "text", "x": 2, "y": 13.8, "w": 46, "h": 7, "text": "{description}", "valign": "middle", "bold": true},
+    {"type": "line", "x": 2, "y": 21.3, "w": 46, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 2, "y": 22, "w": 30, "h": 6, "text": "{date}", "size": 9.5, "valign": "middle"},
+    {"type": "text", "x": 33, "y": 22, "w": 15, "h": 6, "text": "{by}", "size": 9.5, "valign": "middle", "align": "right", "bold": true}
+  ]
+}

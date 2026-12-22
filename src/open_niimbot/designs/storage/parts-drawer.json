@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"part": "M3 x 12", "description": "Hex socket screw, stainless", "number": "HS-M3-12"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 1.5, "w": 46, "h": 9.5, "text": "{part}", "size": 20, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 11, "w": 46, "h": 5.5, "text": "{description}", "size": 9, "valign": "middle"},
+    {"type": "barcode", "x": 2, "y": 17.5, "w": 46, "h": 11, "data": "{number}"}
+  ]
+}

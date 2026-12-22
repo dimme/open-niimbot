@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"brand": "Nordwear", "size": "M", "material": "100 % organic cotton"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2, "w": 46, "h": 5, "text": "{brand}", "size": 10, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 15, "y": 7.5, "w": 20, "h": 14.5, "text": "{size}", "size": 32, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 23, "w": 46, "h": 5, "text": "{material}", "size": 9, "valign": "middle", "align": "center"}
+  ]
+}

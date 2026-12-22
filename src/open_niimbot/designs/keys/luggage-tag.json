@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Anna Lindqvist", "phone": "+46 70 123 45 67", "email": "anna@example.com"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.5, "radius": 3},
+    {"type": "image", "x": 4, "y": 4, "w": 9, "h": 9, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACdAQAAAAAbUE7zAAAAvElEQVR42u3WsQnDMBAF0O/DJOnsETyKR8km9igZRSNkBI+gIoUJRj+FBMG6I2lCCOTUHPf8JZ3BhUGSZAIAYMqd5K5gyAX5WcxNt0sWXHMpuF8Fl1y298mwG+JV8nvYkOSMXxrJ8TMILujis+0ijhRc6tgdSKiTmCTpE4PcNF7tkaK2VRaNm709aEv2a0IP7x+Do6Ojo6Pj3+CsrbGTo2F2ctDWSq/xJCeNvbQaB+umEZzr35iGgnMdPOAB6HJCquEpfTAAAAAASUVORK5CYII="},
+    {"type": "text", "x": 15, "y": 3.5, "w": 31, "h": 10, "text": "{name}", "size": 14, "valign": "middle", "bold": true},
+    {"type": "line", "x": 4, "y": 15, "w": 42, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 4, "y": 15.8, "w": 42, "h": 5.7, "text": "{phone}", "size": 11, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 4, "y": 21.3, "w": 42, "h": 5.2, "text": "{email}", "size": 9, "valign": "middle", "align": "center"}
+  ]
+}

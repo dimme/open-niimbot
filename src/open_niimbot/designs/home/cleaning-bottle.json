@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "All-purpose cleaner", "mix": "20 ml per litre of water", "date": "4 Jan 2027"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2, "w": 46, "h": 9, "text": "{name}", "size": 15, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 11, "w": 46, "h": 5, "text": "{mix}", "size": 9.5, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 2, "y": 15.8, "w": 46, "h": 4.3, "text": "Mixed {date}", "size": 8, "valign": "middle", "align": "center"},
+    {"type": "rect", "x": 2, "y": 21, "w": 46, "h": 7.2},
+    {"type": "image", "x": 3.5, "y": 21.9, "w": 5.6, "h": 5.6, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACOAQAAAACeEj7GAAACY0lEQVR42r2WQZLcIAxFP39cNb2Lb9C+SXyzcDQfYY7AEZyqLLxwWVkAkgDXxKtQvcDqL6v1+NBA6jjeOiXqOHadWvDrz03QDQtu1/fKIDqDPHunAPGZ8gK2IXgC6Vn6AezPlDtwPFMm4ByCG3A9oxRy//8uJAhRMX2rvMBVMdEgGSZLn5Yh/Sj9d8rXPCh3lTfK+TUoE5ZJMdEgGSZLXzmkRzhKFV2AmMWoTlK9Bi8EIFYidC9fu0KnLmmjnIClUx6OgFO+gLlT7k0Ca4UZeNV6mr4AU5e+ASEoJlWubSOuaWkoBUj+OKXuyuiCF0IObU0hlmIueAKIQTHRIBkm+p4rAxokw0QPqabQIBkmGiTDRHOSuYkGqevEzhkZDRa8UmxfRacMo8Gu+l3ZdHROUjfRQVJM1I6z53enLHtodko7t3MSG8nLKVOtUDYdG0gFEx0kfWIDqWIQEQFEZPuoM2ELKWfRnGRu4mDd8nj69KSaCX6lQe+kyoG+58qACmmZFBPNSeYm+mWoFdlCypjoIfleoldKoZTRpE8Fxg4SEAE2kAomdud6Ne/ZpqcimgDgfWgb7CABe1HaaZwpsHFSwcQGUsHEBlKpyQ4ScHXHBKyZAun3bJgqpEJJABEqpHQqEyqkcuWI2AA58aF5IrLhp7CHBCTQO6k2wh4SsIMtpIyJPSTgAFtIGRNbSLkqFVIM9reskFbzEdVJy2Ruqu3J/kNqu+FiZ6aAX2ycVDBxuCGsAM/xypDYQQIWgMeo3NlBypjSqPzkTfC8v7FsY+y6Vf6/EW8ua/c/fr2JcRmDE254vv8CIsD97WMUeR0AAAAASUVORK5CYII="},
+    {"type": "text", "x": 10, "y": 21.5, "w": 37, "h": 6.2, "text": "Keep away from children", "size": 8.5, "valign": "middle", "bold": true}
+  ]
+}

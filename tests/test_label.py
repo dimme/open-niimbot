@@ -179,3 +179,21 @@ def test_elements_may_hang_over_the_edge():
 def test_png_carries_the_resolution():
     image = Image.open(io.BytesIO(to_png(render(Label()))))
     assert round(image.info["dpi"][0]) == 203
+
+
+def test_white_on_black_text():
+    element = {"type": "text", "text": "Hi", "w": 20, "h": 10, "size": 14}
+    plain = render(label(element, width=20, height=10))
+    inverted = render(label({**element, "inverted": True}, width=20, height=10))
+    assert plain.getpixel((0, 0)) and not inverted.getpixel((0, 0))
+    dark = [sum(not v for v in image.convert("L").tobytes()) for image in (plain, inverted)]
+    assert sum(dark) == plain.width * plain.height  # the same letters, only swapped
+    assert ink_box(render(label({**element, "inverted": True, "text": ""}))) is None
+
+
+def test_round_corners():
+    box = {"type": "rect", "w": 20, "h": 10, "filled": True}
+    square = render(label(box, width=20, height=10))
+    rounded = render(label({**box, "radius": 99}, width=20, height=10))
+    assert not square.getpixel((0, 0)) and rounded.getpixel((0, 0))
+    assert ink_box(rounded) == ink_box(square)

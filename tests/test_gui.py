@@ -9,12 +9,12 @@ from PySide6.QtCore import QPoint, Qt
 from PySide6.QtTest import QTest
 from PySide6.QtWidgets import QApplication, QLineEdit, QPlainTextEdit
 
-from open_niimbot import bluetooth, store
+from open_niimbot import bluetooth, gallery, store
 from open_niimbot.errors import BluetoothUnavailable
 from open_niimbot.gui import app as app_module
 from open_niimbot.gui import dialogs
 from open_niimbot.gui.app import NEW_ELEMENTS, MainWindow
-from open_niimbot.gui.dialogs import PrintDialog, PrinterDialog
+from open_niimbot.gui.dialogs import DesignDialog, PrintDialog, PrinterDialog
 
 
 @pytest.fixture
@@ -99,6 +99,20 @@ def test_save_and_open(window):
     assert store.load_template("mine") == window.label
     window.add("line")
     assert window.isWindowModified()
+
+
+def test_new_from_design(window, monkeypatch):
+    def choose(dialog):
+        everything = dialog.list.count()
+        dialog.category.setCurrentIndex(dialog.category.findText("Keys"))
+        assert 0 < dialog.list.count() < everything
+        return True
+
+    monkeypatch.setattr(DesignDialog, "exec", choose)
+    window.new_from_design()
+    assert window.label == gallery.load("key-cabinet")
+    assert window.name is None  # saving asks for a name
+    assert not window._problem.text()
 
 
 def test_print(window, tmp_path):

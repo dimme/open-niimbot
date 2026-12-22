@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"message": "Hot surface", "details": "Let it cool down before touching"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.7, "radius": 2},
+    {"type": "image", "x": 3.5, "y": 7, "w": 16, "h": 16, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACOAQAAAACeEj7GAAACY0lEQVR42r2WQZLcIAxFP39cNb2Lb9C+SXyzcDQfYY7AEZyqLLxwWVkAkgDXxKtQvcDqL6v1+NBA6jjeOiXqOHadWvDrz03QDQtu1/fKIDqDPHunAPGZ8gK2IXgC6Vn6AezPlDtwPFMm4ByCG3A9oxRy//8uJAhRMX2rvMBVMdEgGSZLn5Yh/Sj9d8rXPCh3lTfK+TUoE5ZJMdEgGSZLXzmkRzhKFV2AmMWoTlK9Bi8EIFYidC9fu0KnLmmjnIClUx6OgFO+gLlT7k0Ca4UZeNV6mr4AU5e+ASEoJlWubSOuaWkoBUj+OKXuyuiCF0IObU0hlmIueAKIQTHRIBkm+p4rAxokw0QPqabQIBkmGiTDRHOSuYkGqevEzhkZDRa8UmxfRacMo8Gu+l3ZdHROUjfRQVJM1I6z53enLHtodko7t3MSG8nLKVOtUDYdG0gFEx0kfWIDqWIQEQFEZPuoM2ELKWfRnGRu4mDd8nj69KSaCX6lQe+kyoG+58qACmmZFBPNSeYm+mWoFdlCypjoIfleoldKoZTRpE8Fxg4SEAE2kAomdud6Ne/ZpqcimgDgfWgb7CABe1HaaZwpsHFSwcQGUsHEBlKpyQ4ScHXHBKyZAun3bJgqpEJJABEqpHQqEyqkcuWI2AA58aF5IrLhp7CHBCTQO6k2wh4SsIMtpIyJPSTgAFtIGRNbSLkqFVIM9reskFbzEdVJy2Ruqu3J/kNqu+FiZ6aAX2ycVDBxuCGsAM/xypDYQQIWgMeo3NlBypjSqPzkTfC8v7FsY+y6Vf6/EW8ua/c/fr2JcRmDE254vv8CIsD97WMUeR0AAAAASUVORK5CYII="},
+    {"type": "text", "x": 21, "y": 3, "w": 26, "h": 5.5, "text": "WARNING", "size": 11, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 21, "y": 9, "w": 26, "h": 9.5, "text": "{message}", "size": 13, "valign": "middle", "bold": true},
+    {"type": "text", "x": 21, "y": 18.5, "w": 26, "h": 8, "text": "{details}", "size": 8.5, "valign": "middle"}
+  ]
+}

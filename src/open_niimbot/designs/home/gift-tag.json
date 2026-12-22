@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"to": "Elsa", "from": "Grandma"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.4, "radius": 3},
+    {"type": "image", "x": 3.5, "y": 8, "w": 13, "h": 13, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACgAQAAAAA+uVMIAAABcElEQVR42u2TPW6EMBCFP+NVTBUoU0RajpAbxEfJTdZHyJEocwzKLYmUgk1YXooxLPlRum0iKBDzje15fjMgSRo4SFJPjiRJiSBJUF3gCEgawEnSUAC8ARGOoAS2Qi1QSQnYL9sTECQsZ3ACcBoB/HzmBCBG5u8CLCINlstwAKDtLZehRV1nuQx/PAXQUamlb9kr0WXxiUf1BDioo8o6E9JIwEnDAvGSCARpIsyG7ID0QQluKUR5KZxYS4oT9UqSqIEGGiCOf4m/AnT0QAcd0O6yIQRJqaDK38Ov25GUvDQR8NJENa88WxcneF9Vj7xRJiWOC4y88AzwTEOdrWw4Oagjr85cuVRvmi83qtdqIsuwAoeeJc6DDJZz89R5AM8NYK9i7tbOOlkuMAJ3Nlv1Ah8ujXuygwEVuAnOO/wInAoA13IL+MT9yhC7MpHmq6/efpJr9n2D/wY6/WSnaxRC/ff5PAxbOza4wQ1ucIP/AH4Cxv3hybA70ZIAAAAASUVORK5CYII="},
+    {"type": "text", "x": 18, "y": 4.5, "w": 9.5, "h": 9, "text": "To", "size": 10, "valign": "middle", "italic": true, "font": "serif"},
+    {"type": "text", "x": 28.5, "y": 4.5, "w": 18.5, "h": 9, "text": "{to}", "size": 15, "valign": "middle", "bold": true, "font": "serif"},
+    {"type": "line", "x": 18, "y": 14.7, "w": 29, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 18, "y": 16, "w": 9.5, "h": 9, "text": "From", "size": 10, "valign": "middle", "italic": true, "font": "serif"},
+    {"type": "text", "x": 28.5, "y": 16, "w": 18.5, "h": 9, "text": "{from}", "size": 15, "valign": "middle", "bold": true, "font": "serif"}
+  ]
+}

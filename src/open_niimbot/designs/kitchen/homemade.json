@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Strawberry jam", "date": "14 June 2027"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.35, "radius": 3},
+    {"type": "image", "x": 10, "y": 4.4, "w": 3.6, "h": 3.6, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACRAQAAAABsko6IAAACLklEQVR42tWVvW3kMBBGnz4LNjOrA6uEK0GlXCdWaSpF4YUbXLDBYucC/mhIEYZgRydggdnHIfmGlEjMzPY3S8/+bmaGmT3hPbIbfCa4w0uEG7wluBIT7AkMET4APszM7sRmUvhucRz4MBP8AfgLsEP8G4dkMDMD4MWMFPIZ5wHMRIIbJLiiHO7wyM3K4Q3uuVk5vMMtNyuHj2QEd5TDJ2ylOWpCcWOwbARZE0wF5h6wqrRvJUIl2h+lWSXMwrAfmTeO7vczvencG+R6leYj87Efmfs503nm9YDHAZ8uc/u6+9HHwbWTaV937z7D5cz/5elXpPXiIv8QSstPuo+aL3efzixcnmhSuJg5a7yYuag7vXVQJ3FArL2JljMSp2Uae0oBMfXGPBU/IU51zr0xF39wlYJMDN1VWtsqEW1JAtGWNIJo7QOI1n4C0drPedjGfTAaU4tpa6OJaESVfnOjiWhEQ4Kh0UQ0onO8E+o3wlLm0BjFcrbmLRS101jgVBtFGGqjCJ3T73RNVU5WMofaKK3wVn8XonIaHZwqowSL0y8HX92uZaVjfvOf4eqNMlyqf8I7jRWcvFGGwRtl+FoNnZTSvFafDKu3lS9FDZz9DsjvTWhg8Csov7pzA+U0iyeDO47krtLhdKwtLlbzutdwdtun6s1qYXBcbsD5BP0RUeQZjqNUzYfRwLV3UC/qwHm8eklNoZc5dWDoXhNzB47dzKUD9Z0L+lg6662SO17+Ad1QwS9L+vy6AAAAAElFTkSuQmCC"},
+    {"type": "image", "x": 36.4, "y": 4.4, "w": 3.6, "h": 3.6, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACRAQAAAABsko6IAAACLklEQVR42tWVvW3kMBBGnz4LNjOrA6uEK0GlXCdWaSpF4YUbXLDBYucC/mhIEYZgRydggdnHIfmGlEjMzPY3S8/+bmaGmT3hPbIbfCa4w0uEG7wluBIT7AkMET4APszM7sRmUvhucRz4MBP8AfgLsEP8G4dkMDMD4MWMFPIZ5wHMRIIbJLiiHO7wyM3K4Q3uuVk5vMMtNyuHj2QEd5TDJ2ylOWpCcWOwbARZE0wF5h6wqrRvJUIl2h+lWSXMwrAfmTeO7vczvencG+R6leYj87Efmfs503nm9YDHAZ8uc/u6+9HHwbWTaV937z7D5cz/5elXpPXiIv8QSstPuo+aL3efzixcnmhSuJg5a7yYuag7vXVQJ3FArL2JljMSp2Uae0oBMfXGPBU/IU51zr0xF39wlYJMDN1VWtsqEW1JAtGWNIJo7QOI1n4C0drPedjGfTAaU4tpa6OJaESVfnOjiWhEQ4Kh0UQ0onO8E+o3wlLm0BjFcrbmLRS101jgVBtFGGqjCJ3T73RNVU5WMofaKK3wVn8XonIaHZwqowSL0y8HX92uZaVjfvOf4eqNMlyqf8I7jRWcvFGGwRtl+FoNnZTSvFafDKu3lS9FDZz9DsjvTWhg8Csov7pzA+U0iyeDO47krtLhdKwtLlbzutdwdtun6s1qYXBcbsD5BP0RUeQZjqNUzYfRwLV3UC/qwHm8eklNoZc5dWDoXhNzB47dzKUD9Z0L+lg6662SO17+Ad1QwS9L+vy6AAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 14, "y": 3.6, "w": 22, "h": 5.2, "text": "homemade", "size": 11, "valign": "middle", "align": "center", "italic": true, "font": "serif"},
+    {"type": "text", "x": 4, "y": 9, "w": 42, "h": 11.5, "text": "{name}", "size": 22, "valign": "middle", "align": "center", "bold": true, "font": "serif"},
+    {"type": "line", "x": 12, "y": 21.2, "w": 26, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 4, "y": 21.9, "w": 42, "h": 5, "text": "{date}", "size": 9, "valign": "middle", "align": "center", "font": "serif"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Chicken curry", "made": "Mon 4 Jan", "eat_by": "Thu 7 Jan"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 1.5, "w": 46, "h": 11, "text": "{name}", "size": 20, "valign": "middle", "align": "center", "bold": true},
+    {"type": "rect", "x": 2, "y": 13.5, "w": 22, "h": 14.5},
+    {"type": "rect", "x": 26, "y": 13.5, "w": 22, "h": 14.5},
+    {"type": "text", "x": 2, "y": 13.5, "w": 22, "h": 5, "text": "MADE", "size": 9, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 26, "y": 13.5, "w": 22, "h": 5, "text": "EAT BY", "size": 9, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 19, "w": 20, "h": 8.5, "text": "{made}", "valign": "middle", "align": "center"},
+    {"type": "text", "x": 27, "y": 19, "w": 20, "h": 8.5, "text": "{eat_by}", "valign": "middle", "align": "center", "bold": true}
+  ]
+}

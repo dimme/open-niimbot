@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Backyard IPA", "style": "India pale ale", "strength": "6.2 %", "bottled": "May 2027"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.5},
+    {"type": "text", "x": 3, "y": 2.8, "w": 44, "h": 11, "text": "{name}", "size": 22, "valign": "middle", "align": "center", "bold": true, "font": "serif"},
+    {"type": "text", "x": 3, "y": 13.8, "w": 44, "h": 5.5, "text": "{style}", "size": 10, "valign": "middle", "align": "center", "italic": true, "font": "serif"},
+    {"type": "line", "x": 1.5, "y": 20.5, "w": 47, "h": 0.4, "thickness": 0.4},
+    {"type": "line", "x": 24.8, "y": 20.5, "w": 0.4, "h": 8, "thickness": 0.4},
+    {"type": "text", "x": 2.5, "y": 21, "w": 21.5, "h": 7, "text": "{strength}", "size": 13, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 26, "y": 21, "w": 21.5, "h": 7, "text": "{bottled}", "size": 11, "valign": "middle", "align": "center"}
+  ]
+}

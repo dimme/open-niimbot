@@ -143,7 +143,9 @@ def _breaks_words(element: Text, font, width: int) -> bool:
 def _draw_text(element: Text, box: tuple[int, int]) -> Image.Image | None:
     if not element.text.strip():
         return None
-    width, height = box
+    # Keep letters away from the edge of a black box.
+    inset = dots(1) if element.inverted else 0
+    width, height = max(1, box[0] - 2 * inset), box[1]
     points = element.size
     font, lines, line_height = _layout(element, points, width)
     if element.shrink:
@@ -160,7 +162,10 @@ def _draw_text(element: Text, box: tuple[int, int]) -> Image.Image | None:
     for number, line in enumerate(lines):
         gap = width - font.getlength(line)
         left = {"left": 0, "center": gap / 2, "right": gap}[element.align]
-        draw.text((round(left), top + number * line_height), line, fill=BLACK, font=font)
+        position = (inset + round(left), top + number * line_height)
+        draw.text(position, line, fill=BLACK, font=font)
+    if element.inverted:
+        image = ImageOps.invert(image.convert("L")).convert("1")
     return image
 
 
@@ -270,8 +275,9 @@ def _draw_picture(element: Picture, box: tuple[int, int]) -> Image.Image | None:
 
 def _draw_rect(element: Rect, box: tuple[int, int]) -> Image.Image:
     image = Image.new("1", box, WHITE)
-    ImageDraw.Draw(image).rectangle(
+    ImageDraw.Draw(image).rounded_rectangle(
         (0, 0, box[0] - 1, box[1] - 1),
+        radius=max(0, min(dots(element.radius), min(box) // 2)),
         outline=BLACK,
         width=max(1, dots(element.thickness)),
         fill=BLACK if element.filled else None,

@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"title": "See the menu", "subtitle": "Open the camera and point it here", "url": "https://example.com/menu"},
+  "elements": [
+    {"type": "qr", "x": 2, "y": 3.5, "w": 23, "h": 23, "data": "{url}"},
+    {"type": "text", "x": 26.5, "y": 3.5, "w": 21.5, "h": 12.5, "text": "{title}", "size": 15, "valign": "middle", "bold": true},
+    {"type": "text", "x": 26.5, "y": 16.5, "w": 21.5, "h": 10, "text": "{subtitle}", "size": 8.5, "valign": "middle"}
+  ]
+}

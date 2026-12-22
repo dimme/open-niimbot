@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Ethiopia Guji", "roast": "Light roast", "notes": "Peach, jasmine, honey", "roasted": "2 Mar 2027", "weight": "250 g"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2, "w": 46, "h": 9, "text": "{name}", "size": 18, "valign": "middle", "bold": true, "font": "serif"},
+    {"type": "text", "x": 2, "y": 11, "w": 46, "h": 5, "text": "{roast}", "size": 10, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 15.8, "w": 46, "h": 5, "text": "{notes}", "size": 9, "valign": "middle", "italic": true},
+    {"type": "line", "x": 2, "y": 21.8, "w": 46, "h": 0.4, "thickness": 0.4},
+    {"type": "text", "x": 2, "y": 22.6, "w": 32, "h": 5.4, "text": "Roasted {roasted}", "size": 9, "valign": "middle"},
+    {"type": "text", "x": 34, "y": 22.6, "w": 14, "h": 5.4, "text": "{weight}", "size": 10, "valign": "middle", "align": "right", "bold": true}
+  ]
+}

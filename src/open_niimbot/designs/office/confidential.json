@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"handling": "Return to HR after use"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6},
+    {"type": "text", "x": 3, "y": 3, "w": 44, "h": 14, "text": "CONFIDENTIAL", "size": 20, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 18, "w": 44, "h": 9, "text": "{handling}", "size": 11, "valign": "middle", "align": "center"}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Flour", "note": "Plain, best before 08/2027"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6, "radius": 3},
+    {"type": "rect", "x": 2.7, "y": 2.7, "w": 44.6, "h": 24.6, "thickness": 0.2, "radius": 2},
+    {"type": "text", "x": 5, "y": 4.5, "w": 40, "h": 14.5, "text": "{name}", "size": 32, "valign": "middle", "align": "center", "bold": true, "font": "serif"},
+    {"type": "line", "x": 17, "y": 19.6, "w": 16, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 5, "y": 20.3, "w": 40, "h": 5.5, "text": "{note}", "size": 9, "valign": "middle", "align": "center", "italic": true, "font": "serif"}
+  ]
+}

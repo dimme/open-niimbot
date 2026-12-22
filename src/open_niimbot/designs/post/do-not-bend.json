@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"contents": "Photographs inside"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 2.5, "w": 47, "h": 15, "text": "DO NOT BEND", "size": 24, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 18.5, "w": 46, "h": 9, "text": "{contents}", "size": 13, "valign": "middle", "align": "center"}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"material": "PETG", "colour": "Signal orange", "nozzle": "240", "bed": "80", "opened": "4 Jan 2027"},
+  "elements": [
+    {"type": "image", "x": 2.5, "y": 2.5, "w": 9.5, "h": 9.5, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgAQAAAACjtFqAAAADOUlEQVR42r2XwdHcNgyFP2E12T14InWwW4I7sEpJCelgmVuOLiGlqASXsJMKZI8PckZZ5gCABLW/4nEO0WFHfEuCAPHwQHUZezrKq/jLb+GdrM8CMNjA//0I8KWduengg44MfCh41lGXbWtbF3b/241Nwebi4BB2/+TgVzWWo0kzKtU8AKnYXCt4LTYDuJTlnyr4tYBzBZ9u80l47mazAWdbvkXwYeAawcXAJYKrgX9E8C+LvYsgGaSJ3KKXnUcwg+w8gkckQHhk5yYsIDs3YQXRwMKzgTQHZ4fX5Z3vkI92z3soIfuAYK7Lu5xTNbuWhJc3nFw55+wk8+WnJtVG4mulzzmLRXkD6C1OCelWG4A0w1mDt5m6UI0Uwg6h7nCXRvg8wqXh3j0/7Qe4F0IuMFhMd3ladXyEL1YHs2b9pAvveQb4INH0HKnH2UXgAXDVmRdN/soYqnjUY9nc0UUVwcLbAAaJwVpl2vLJUjrrUJZXLqy6Q0gkcBaNcvVdE4A8qg/O3+2I3uApZVMNkpCxUj1S0jYsNXUJOGfg/nS+dJWKqUvNRhd9mTStvlGGHm5+ImX5xWYBiBsKVMiSgPEJN+hhvgCdpNcoC72Zgv3jA3nzua5eMtf1x5b/z2APCbKn6D/YnINmvnWeql7D04XlvjQzl6qZlQxr0ExxKxs8mryvSri56UcAOQVZm4FzTkrFLj+Ak+Bt5vPoTcaXT018oqy+uRLNxwdyc845e6E/LkOSy5r19/HV5EVinZe6f1MuLhqHqegGMIpNN/ldQ2AmSCZPSK8n8g7gvXp9k5iBqUnHky5Bl9q634mqS9fP8GvpTdm7xDJ4n8gHkp7CpWNREkhpliVtgGqz3aW0NZUqnuK1SSyRj2qkx3vcKedsloajxncpreibS4x4f/oTfve/+0LFLpbMC3GmH+rvpJfSkpqZOk1qs6S0UAkKWTgqVSGrZh7t3rfIzfdqAzq8brXed3a4zTXobNfCcecmws7R0cB+5xGyr8/Jsxi278qddtorWnOhNk4K7fa1H/1UwV/+/ZpdLwun713d3zn4Plzd3/wc8Ao4f/8TQ8Pvcgs2ny0O5lQn+sdI+yn0DxrPzJNp49Z1AAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 14, "y": 2, "w": 34, "h": 7, "text": "{material}", "size": 16, "valign": "middle", "bold": true},
+    {"type": "text", "x": 14, "y": 8.6, "w": 34, "h": 5, "text": "{colour}", "size": 10, "valign": "middle"},
+    {"type": "rect", "x": 2, "y": 14.8, "w": 22.5, "h": 8},
+    {"type": "rect", "x": 25.5, "y": 14.8, "w": 22.5, "h": 8},
+    {"type": "text", "x": 3, "y": 15.2, "w": 20.5, "h": 7.2, "text": "Nozzle {nozzle} °C", "size": 8.5, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 26.5, "y": 15.2, "w": 20.5, "h": 7.2, "text": "Bed {bed} °C", "size": 8.5, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 23.5, "w": 46, "h": 4.6, "text": "Opened {opened}", "size": 8, "valign": "middle", "align": "center"}
+  ]
+}

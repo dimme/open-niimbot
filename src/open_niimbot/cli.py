@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import __version__, store
+from . import __version__, gallery, store
 from .errors import BluetoothUnavailable, LabelError, NiimbotError
 from .label import QR, Barcode, Label, Picture, Text, encode_data_uri
 from .printer import find_ports, open_printer
@@ -85,12 +85,16 @@ def build_parser() -> argparse.ArgumentParser:
     command.add_argument("file", type=Path)
     command.add_argument("--dither", action="store_true", help="simulate grey, for photos")
 
-    command = add("print", _print, "Print a template, or a label file.", [output])
-    command.add_argument("template", help="template name, or path to a .json label")
+    command = add("print", _print, "Print a template, a ready-made design or a label file.", [output])
+    command.add_argument("template", help="template or design name, or path to a .json label")
     command.add_argument(
         "--set", action="append", default=[], metavar="FIELD=VALUE", help="fill in a field"
     )
     command.add_argument("--csv", metavar="FILE", help="print one label per row, - for stdin")
+
+    command = add("designs", _designs, "List the ready-made designs and their fields.")
+    command.add_argument("category", nargs="?", choices=list(gallery.categories()))
+    command.add_argument("--preview", metavar="FILE", help="save a picture of them as PNG")
 
     templates = commands.add_parser("templates", help="Manage saved templates.")
     group = templates.add_subparsers(metavar="ACTION", required=True)
@@ -294,18 +298,38 @@ def _status(arguments) -> None:
         print(f"Roll      {status.roll_used} of {status.roll_total} used")
 
 
+def _designs(arguments) -> None:
+    categories = gallery.categories()
+    if arguments.category:
+        categories = {arguments.category: categories[arguments.category]}
+    if arguments.preview:
+        names = [name for group in categories.values() for name in group]
+        Path(arguments.preview).write_bytes(to_png(gallery.overview(names)))
+        print(f"Saved {arguments.preview}")
+        return
+    for category, names in categories.items():
+        print(category.capitalize())
+        for name in names:
+            _describe(f"  {name}", gallery.load(name))
+
+
+def _describe(name: str, label: Label) -> None:
+    found = ", ".join(label.field_names()) or "none"
+    print(f"{name}  {label.width:g}x{label.height:g} mm  fields: {found}")
+
+
 def _templates_list(arguments) -> None:
     names = store.list_templates()
     if not names:
-        print("No templates yet. Create one with 'open-niimbot gui' or 'templates import'.")
+        print("No templates yet. Create one with 'open-niimbot gui' or 'templates import', "
+              "or see 'open-niimbot designs'.")  # fmt: skip
     for name in names:
         try:
             label = store.load_template(name)
         except LabelError as error:
             print(f"{name}  (damaged: {error})")
             continue
-        found = ", ".join(label.field_names()) or "none"
-        print(f"{name}  {label.width:g}x{label.height:g} mm  fields: {found}")
+        _describe(name, label)
 
 
 def _templates_export(arguments) -> None:

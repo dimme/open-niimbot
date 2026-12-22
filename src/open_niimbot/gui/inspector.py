@@ -153,6 +153,7 @@ class Inspector(QWidget):
             self._check(form, "Bold", "bold")
             self._check(form, "Italic", "italic")
             self._check(form, "Shrink to fit", "shrink")
+            self._check(form, "White on black", "inverted")
         elif element.content:
             edit = QLineEdit(getattr(element, element.content))
             edit.textChanged.connect(lambda text: self._set(element.content, text))
@@ -172,6 +173,8 @@ class Inspector(QWidget):
             form.addRow("Black level", level)
         if hasattr(element, "thickness"):
             self._number(form, "Thickness", "thickness", 0.1, 20, 0.1)
+        if hasattr(element, "radius"):
+            self._number(form, "Round corners", "radius", 0, 50)
         if hasattr(element, "filled"):
             self._check(form, "Filled", "filled")
 

@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
-from PySide6.QtCore import Qt, QThread, Signal
+from PySide6.QtCore import QSize, Qt, QThread, Signal
+from PySide6.QtGui import QIcon, QPixmap
 from PySide6.QtWidgets import (
+    QComboBox,
     QDialog,
     QDialogButtonBox,
     QFormLayout,
@@ -18,12 +20,13 @@ from PySide6.QtWidgets import (
     QVBoxLayout,
 )
 
-from .. import store
+from .. import gallery, store
 from ..errors import NiimbotError
 from ..label import Label
 from ..printer import MAX_PAGES, find_ports, open_printer
 from ..protocol import LabelType
 from ..render import render
+from .canvas import to_qimage
 
 
 class PrintThread(QThread):
@@ -153,6 +156,56 @@ class TemplateDialog(QDialog):
         if answer == QMessageBox.StandardButton.Yes:
             store.delete_template(name)
             self.list.takeItem(self.list.currentRow())
+
+
+class DesignDialog(QDialog):
+    """Lets the user start from one of the ready-made designs."""
+
+    def __init__(self, parent=None) -> None:
+        super().__init__(parent)
+        self.setWindowTitle("New from design")
+        self.resize(940, 640)
+        self.category = QComboBox()
+        self.category.addItem("All designs", list(gallery.categories()))
+        for category in gallery.categories():
+            self.category.addItem(category.capitalize(), [category])
+        self.category.currentIndexChanged.connect(self._show)
+        self.list = QListWidget()
+        self.list.setViewMode(QListWidget.ViewMode.IconMode)
+        self.list.setResizeMode(QListWidget.ResizeMode.Adjust)
+        self.list.setMovement(QListWidget.Movement.Static)
+        self.list.setIconSize(QSize(200, 130))
+        self.list.setSpacing(8)
+        self.list.setStyleSheet("QListWidget { background: #dcdcdc; color: black }")
+        self.list.itemDoubleClicked.connect(self.accept)
+        buttons = QDialogButtonBox(
+            QDialogButtonBox.StandardButton.Open | QDialogButtonBox.StandardButton.Cancel
+        )
+        buttons.accepted.connect(self.accept)
+        buttons.rejected.connect(self.reject)
+        layout = QVBoxLayout(self)
+        layout.addWidget(self.category)
+        layout.addWidget(self.list)
+        layout.addWidget(buttons)
+        self._show()
+
+    def _show(self) -> None:
+        self.list.clear()
+        for category in self.category.currentData():
+            for name in gallery.categories()[category]:
+                image = to_qimage(render(gallery.load(name).fill_samples()))
+                picture = QPixmap.fromImage(image).scaled(
+                    self.list.iconSize(),
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+                item = QListWidgetItem(QIcon(picture), gallery.title(name))
+                item.setData(Qt.ItemDataRole.UserRole, name)
+                self.list.addItem(item)
+        self.list.setCurrentRow(0)
+
+    def label(self) -> Label:
+        return gallery.load(self.list.currentItem().data(Qt.ItemDataRole.UserRole))
 
 
 class SearchThread(QThread):

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Bella", "phone": "070-123 45 67"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6, "radius": 5},
+    {"type": "image", "x": 4.5, "y": 6, "w": 14, "h": 14, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACPAQAAAABVTu1jAAACJklEQVR42tWWTY7bMAyFP9NBk1287KJAfIzuxkfpTaqj9CjqDXoEL7v0AF2khSevC/1YSlInwQxaVAsmeiYpkn4ijSRJ036RkgHAtx+LhEbhB2UJQVPgkszgCXySGZxhTDKDR5iSzCAFksGpeJTBsXBbmuejM+iLR6VmuTKY08m5N4CivGmOUw0u2+D3hvn9oD+9yvyV4GBv6rM5q9IfKv9zU9t+7UEjkgMkoJHYyvjCED04gBd+YbjIv7hmhAkmBjCCPIKzU6JaXBN4m2Gmhw1BjjCGjLqktwsZHSPVdvGRh8mmBUn4kRHQDE8KEtjaGMuSo4IZD3yWQ5JodALaWM+hBfBxZ4HuHz8skpOFMLYjwHYM4d3/jgA4KK/jP2Ld3wD7Zb8BMHep2DzgcyC+w0XJHqj8CKhYwPa6eVddI3Cws3O/A2C7S+vONjFfngOde+jNIqdfuuchMn1AkQse2sgGIcdTjA9JmmmEPJkuB0miFZpaSZoA9pLk90JKLpNTKY6emJWqKqloFhmMHdFX4LzUcQG/Vz9Wqcy3aeOr8/KILEMzqu5/NiJLNysHzSULVjWPRata17w6TO+/MuPSPd/sGj40oP8LcKi3b+Kzr9rSmub5PHrwoNweugLMk7e/ZW5lr1m9HddDcuWtT+BQ7awMJYVmZdApCat2XQVuKi9r3SZ+lORvxLDCMFX18cz7LArzdwCfzszloMltvRithwtQvs1/fwP6Bj1pF6nXHQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 20, "y": 3.5, "w": 26, "h": 12, "text": "{name}", "size": 24, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 20, "y": 15.5, "w": 26, "h": 4, "text": "If I am lost, call", "size": 7.5, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 20, "y": 19.5, "w": 26, "h": 6, "text": "{phone}", "size": 10, "valign": "middle", "align": "center", "bold": true}
+  ]
+}

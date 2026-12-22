@@ -70,6 +70,7 @@ class Text(Element):
     align: str = "left"
     valign: str = "top"
     shrink: bool = True  # reduce the size until the text fits its box
+    inverted: bool = False  # white text on a black box
 
     def validate(self) -> None:
         super().validate()
@@ -125,6 +126,7 @@ class Rect(Element):
 
     thickness: float = 0.3
     filled: bool = False
+    radius: float = 0.0  # of the corners
 
 
 @dataclass

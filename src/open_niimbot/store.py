@@ -10,6 +10,7 @@ import tempfile
 from dataclasses import asdict, dataclass, fields
 from pathlib import Path
 
+from . import gallery
 from .errors import LabelError, NiimbotError, TemplateNotFound
 from .label import Label
 
@@ -81,10 +82,14 @@ def list_templates() -> list[str]:
 
 
 def load_template(name: str) -> Label:
+    """Load a saved template, or else the ready-made design of that name."""
     try:
         return Label.from_json(template_path(name).read_text("utf-8"))
     except FileNotFoundError:
-        raise TemplateNotFound(f"There is no template named {name!r}.") from None
+        design = gallery.load(name)
+        if design is None:
+            raise TemplateNotFound(f"There is no template named {name!r}.") from None
+        return design
 
 
 def save_template(name: str, label: Label) -> Path:

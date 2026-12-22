@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"date": "12 Jan 2027", "next": "Jan 2028", "by": "AL", "id": "T-0042"},
+  "elements": [
+    {"type": "image", "x": 2.5, "y": 2.5, "w": 11, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgAQAAAACjtFqAAAAC+ElEQVR42pVXy5HbMAx9fNasdfCMdc1pXUI6WJWynUTpICWkFJWwJeiYoyazB01Ga+QgkAQgKzvRyXomwYcPH6Ak0Ceh/GT+8d38hmzPDABXfcn//gCA337lur28bG8KTht43t6S6NG6z5z+kY31xuacwas5/S2D75sxsSbVKKt5AMBQbC4VfC42DTiX7W8VfC/gWMF7tnmHeb6pTQeOun214KTgYsFZwdmCi4I/LfhHfU8WhAB0nqv3DIyAEWBgBEy2AMzDQBOYAQaawAJwc8w8K0AXOA1eksAdkKPTJUIDGB0CxqPta4QmMDoEzEfb5wgtYPQSWI+2jxG6P14ZvDwtACSsvDQAQL+yOwEYwsrbdroPUo8BGB+f7oMkMgIvdOCWromxNJyGAAAaBV2MW2AE5senuxg/iwC4ct47tDA4JOUyGe4rgDMnz30FsPJRWfMRGQaHph3YalnTZrjTHDNwH3bbeyeAQVfoq31XwUhZHjnskuEv1jnLMD33PdhhX6yajLzytKhDFrw8Weku+0wy8sqbTUY9fXAaw83Yq6sM1vA2Jd8szpRkFLCpyfBlmpNRwGSSUXV+gJXxYWttI1B6SMrhmWoyNB0z0JnIptxlWjS11Km3rqnJUPADoE0GlUKqvQxgn4neKvcm34ZeQv/BVWQqycCJWbG/mKtPo9jl7vKmkTDcGxrFmkKQB9cp2SF0TqBVQ88iUoheWRNe2bMtPbAko2OVrDWm+O56qkZErMTc6MaCcHdGqyZkaYzFgZ5VJoadep/NPCAZTFJpCvM4YtWpFMuwWkp6pcZfFSor36y+ya4fnYWm/kvgD5pUG6EOzDJudexg+w7u/6u/+0wACWDUExBgVhArzET0swWI6FJ3PNs0u9bJ3eL+eNzy7JOOhVPQYCEC0Varrg00QQRONwVD/9CZdnBdQWfaPla2G6h1pCb88V1Z/lTB13+P2fVinD4b3S8Z/GpG94efA/kKnj//xNjcT+JB99mSQRnqwvwx4j+F/gJzL30FTGKv6gAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 15, "y": 2, "w": 33, "h": 7, "text": "INSPECTED", "size": 14, "valign": "middle", "bold": true},
+    {"type": "text", "x": 15, "y": 8.8, "w": 33, "h": 5.2, "text": "{date}, by {by}", "size": 9, "valign": "middle"},
+    {"type": "rect", "x": 2, "y": 15.5, "w": 46, "h": 12.7, "thickness": 0.4},
+    {"type": "text", "x": 2, "y": 15.5, "w": 46, "h": 5, "text": "NEXT INSPECTION", "size": 8.5, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 20.7, "w": 28, "h": 7.2, "text": "{next}", "size": 14, "valign": "middle", "bold": true},
+    {"type": "text", "x": 31, "y": 20.7, "w": 16, "h": 7.2, "text": "{id}", "size": 9, "valign": "middle", "align": "right"}
+  ]
+}

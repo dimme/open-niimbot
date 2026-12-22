@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"date": "12 Jan 2027", "by": "AL", "reference": "2027-0391"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6, "radius": 2},
+    {"type": "rect", "x": 2.7, "y": 2.7, "w": 44.6, "h": 24.6, "thickness": 0.2, "radius": 1.2},
+    {"type": "text", "x": 4, "y": 3.5, "w": 42, "h": 7, "text": "RECEIVED", "size": 14, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 4, "y": 10.5, "w": 42, "h": 7.5, "text": "{date}", "size": 15, "valign": "middle", "align": "center", "bold": true},
+    {"type": "line", "x": 4, "y": 18.8, "w": 42, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 5, "y": 19.5, "w": 14, "h": 6.5, "text": "By {by}", "size": 9, "valign": "middle"},
+    {"type": "text", "x": 20, "y": 19.5, "w": 25, "h": 6.5, "text": "Ref. {reference}", "size": 9, "valign": "middle", "align": "right"}
+  ]
+}

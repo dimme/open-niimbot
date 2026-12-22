@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"tool": "Torque wrench", "owner": "Anna Lindqvist", "phone": "070-123 45 67"},
+  "elements": [
+    {"type": "image", "x": 3, "y": 4, "w": 11, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACdAQAAAAAbUE7zAAACOElEQVR42rXWO27bQBSF4X+OCFhFAGsH5k6ipWQn4hKyJBYpUmYJhFcgAyloQOFNQVqcx0mgxmwoHdwrfhzNDEkUx3iIiKDIZrhEhMiPn+spRR4mCKCo/LOdi/C3C3+5cIRUXygEaakqF0z7zYXzx/c8vLrKyYXj/W6juHMOtxoPdFX73iNjb9rr8AZwrML54fbrPytPj7RPD18IgL4Kx/+2v5owehO+ks1PAC4RpLbyjWjD7+bq7wPNb8ZQ/sUJ4NYZ/A9M5eOj9FlhPiDDZ15IWXh+uP0+GTo3dE8yK+Yos2Ky37zts1lmcWSV+zrIJtjkKvc5e96dqdiKambWvmR3ppapPZyzHUMt87iHU7Zm1TL7fSbvoEt84HdwWu7txf6jhvllD+d8w1DOFMC3fR2NAE8DHLIHygDwfIWXLATgJUgREV0+mv12Vs48l9vv+zEffWXMVP0d1+KvUTaaXRWO9112xeTM7VDBLNpL5uYsmVvl7LaLkrl9KplbWDExzNVZMdf2irk6K+ZaWTHXsGKuHyvmGtZMDDNkmMgwSdEykWEiw0SGiRwTwwwZJjJMUrRMZJjIMJFhIsfEMEOGiQyTFC0TGSYyTGSYyDExzJBhIsMkzS0TGSYyTGSYiOepYWo8nbYXoryyP9ZMNJy7mkliH/1yIST3NJQLOxceXXhyYd+Ew1IzYfg6ly/6ESGmOTVP7fP1qvZR/tZ3Tdi3TNSOJqgdTVA7mpCWZjRBaTiY18Xpub6h+AuBvmyFkxZZGwAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 16, "y": 2.5, "w": 32, "h": 14, "text": "{tool}", "size": 16, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 17.5, "w": 46, "h": 4.3, "text": "PLEASE RETURN TO", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 22, "w": 46, "h": 6.3, "text": "{owner}, {phone}", "size": 9.5, "valign": "middle", "align": "center"}
+  ]
+}

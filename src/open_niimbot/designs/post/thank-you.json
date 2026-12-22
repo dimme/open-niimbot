@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"message": "for supporting a small shop", "shop": "Lindqvist Ceramics"},
+  "elements": [
+    {"type": "image", "x": 22, "y": 2.5, "w": 6, "h": 6, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACRAQAAAABsko6IAAACLklEQVR42tWVvW3kMBBGnz4LNjOrA6uEK0GlXCdWaSpF4YUbXLDBYucC/mhIEYZgRydggdnHIfmGlEjMzPY3S8/+bmaGmT3hPbIbfCa4w0uEG7wluBIT7AkMET4APszM7sRmUvhucRz4MBP8AfgLsEP8G4dkMDMD4MWMFPIZ5wHMRIIbJLiiHO7wyM3K4Q3uuVk5vMMtNyuHj2QEd5TDJ2ylOWpCcWOwbARZE0wF5h6wqrRvJUIl2h+lWSXMwrAfmTeO7vczvencG+R6leYj87Efmfs503nm9YDHAZ8uc/u6+9HHwbWTaV937z7D5cz/5elXpPXiIv8QSstPuo+aL3efzixcnmhSuJg5a7yYuag7vXVQJ3FArL2JljMSp2Uae0oBMfXGPBU/IU51zr0xF39wlYJMDN1VWtsqEW1JAtGWNIJo7QOI1n4C0drPedjGfTAaU4tpa6OJaESVfnOjiWhEQ4Kh0UQ0onO8E+o3wlLm0BjFcrbmLRS101jgVBtFGGqjCJ3T73RNVU5WMofaKK3wVn8XonIaHZwqowSL0y8HX92uZaVjfvOf4eqNMlyqf8I7jRWcvFGGwRtl+FoNnZTSvFafDKu3lS9FDZz9DsjvTWhg8Csov7pzA+U0iyeDO47krtLhdKwtLlbzutdwdtun6s1qYXBcbsD5BP0RUeQZjqNUzYfRwLV3UC/qwHm8eklNoZc5dWDoXhNzB47dzKUD9Z0L+lg6662SO17+Ad1QwS9L+vy6AAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 3, "y": 8.5, "w": 44, "h": 9.5, "text": "Thank you", "size": 22, "valign": "middle", "align": "center", "bold": true, "italic": true, "font": "serif"},
+    {"type": "text", "x": 3, "y": 17.8, "w": 44, "h": 4.8, "text": "{message}", "size": 9, "valign": "middle", "align": "center", "font": "serif"},
+    {"type": "text", "x": 3, "y": 22.6, "w": 44, "h": 5, "text": "{shop}", "size": 10, "valign": "middle", "align": "center", "bold": true, "font": "serif"}
+  ]
+}

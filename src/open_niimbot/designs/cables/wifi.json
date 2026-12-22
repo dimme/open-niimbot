@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"network": "Guest WiFi", "password": "coffee-and-cake"},
+  "elements": [
+    {"type": "qr", "x": 2, "y": 3.5, "w": 23, "h": 23, "data": "WIFI:T:WPA;S:{network};P:{password};;"},
+    {"type": "image", "x": 32, "y": 2.5, "w": 8, "h": 6, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACAAQAAAACkGF+2AAACoklEQVR42sWWMZLTQBBFn8Yq7GALO3QmHWFvYB2FI3ADqYqAlBvAUUREyB5BFAmhgA20lK0mmJ6eltZsAFXLJJK/+k9Pd//uMaJrgiq9k7GMFgIABQD6I8TH9/g4qIU4w2QaLR8Uo9ZvIiJ9AjfZ+4yt1sApg5WBQwa3ds4ig4h6vziMRr2PHtyLSADuPHiv9N6Dc6TPLFYrwuKUetIAK3CEkPxUiXIPiORIBk0R6qfNiWkFOZuhmp6EGM8pgucYEzIARSpuB2wF6TM78jcSS3VK4BlAijnkemtq2zADmxxPD/RMmkNdI1CFCbjNljfAyJBqnxQH2zAstoQefIz5pAE4essjEDpTVVwlFPTJz7BNnjYMmo0+Sa5jyxjfs+Z79kwxnt7UOVJxpsoKbUVk4hQCNfAjgu+AkgahzfreiMiMIJ3XdxslKx+9visReSPIV6/vrYh80t7srBquN4uF5GPHXVaSD6BZjWuwNlz3UcifMdIfm0t85jsF5yTgJJGQ9jnpc3BtuEmZ3mtrD0lOo54pKOM1wMu0V0xHLKT0MSXE170JcaP02qbUDko90gFeRfAF7HTPybdMpfQyTTxoqJUeuEngrQ0WyeN0wvLZmULLQjUKjSUvBCvHlyz5tzbrfmbws5/Ji2UnlKLocqFy/1g/Gb1wFUz0i2nG0UdciyfLuzS8PL23MZnprmUyfXb2Rj97dSbw2+IRFibnVexXElLbWHBgFoMDd4tvYcGrF2CA/WhpylekUKyuSLotDMUqS80RjmEF1jWU5Qo8NBB2q3I8iIi8X1fzqhj+M3hpeCRFm8lOS/Dh12PL2UTjLGd3Jz/t/ewGmYETjP8Q0eju9OfP58FE+lf0nYnbgaW7P5+mBzcYcjW74ko1m3Cl7mP+k/AbwPubiJ2cqFkAAAAASUVORK5CYII="},
+    {"type": "text", "x": 26.5, "y": 9, "w": 21.5, "h": 8, "text": "{network}", "size": 11, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 26.5, "y": 17.2, "w": 21.5, "h": 3.6, "text": "Password", "size": 7, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 26.5, "y": 20.6, "w": 21.5, "h": 7, "text": "{password}", "size": 9, "valign": "middle", "align": "center", "bold": true, "font": "monospace"}
+  ]
+}

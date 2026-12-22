@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Garage", "number": "7"},
+  "elements": [
+    {"type": "line", "x": 24.9, "y": 0, "w": 0.25, "h": 2, "thickness": 0.25},
+    {"type": "line", "x": 24.9, "y": 28, "w": 0.25, "h": 2, "thickness": 0.25},
+    {"type": "image", "x": 7.2, "y": 3.5, "w": 8, "h": 5, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABFAQAAAADlPdCxAAABTUlEQVR42rWUMU7DQBBF304snCKClHT4CNwgOQrHSMcehaP4CBzBJWVAFBZy8inWSjy7CxIFK7nYr/kzf/7MGkkjz3IHSZHWg0GcGhDLY/AJ7B2I1AN3OT0Aq8nTBXDOcn5BWWgEIPpCAwAPy0JGAo+e3gPMSeYTFABol6jNdb3OWeE5651CqE2Ux4AwZepthNtVzEIH2GmAnesI9twXkUGafPM2YFdh1+oNBO+I9RU7DdbFNBvYAvAeit67nN5VumcnzYPK6NsaWIjfV/38B7D/E/3owViPHH6iF4akfOnRENTzYGlfM1k9raQicgJ5R63jnL8tDBSZ/KQM6HnLIrfwyov339bwccp7HS/vfiGp+cX54ECrmG3hsn1LeqzlTALXHuzKDbP5+uT/IeNCu6Tk500hE0t3q63NJgcfSZ8DN8U0DVaRtnTpwMGD3+32wgkPpNrMAAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 2, "y": 9.5, "w": 18.5, "h": 10, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 20.5, "w": 18.5, "h": 6.5, "text": "No. {number}", "size": 10, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "image", "x": 34.7, "y": 3.5, "w": 8, "h": 5, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAABFAQAAAADlPdCxAAABTUlEQVR42rWUMU7DQBBF304snCKClHT4CNwgOQrHSMcehaP4CBzBJWVAFBZy8inWSjy7CxIFK7nYr/kzf/7MGkkjz3IHSZHWg0GcGhDLY/AJ7B2I1AN3OT0Aq8nTBXDOcn5BWWgEIPpCAwAPy0JGAo+e3gPMSeYTFABol6jNdb3OWeE5651CqE2Ux4AwZepthNtVzEIH2GmAnesI9twXkUGafPM2YFdh1+oNBO+I9RU7DdbFNBvYAvAeit67nN5VumcnzYPK6NsaWIjfV/38B7D/E/3owViPHH6iF4akfOnRENTzYGlfM1k9raQicgJ5R63jnL8tDBSZ/KQM6HnLIrfwyov339bwccp7HS/vfiGp+cX54ECrmG3hsn1LeqzlTALXHuzKDbP5+uT/IeNCu6Tk500hE0t3q63NJgcfSZ8DN8U0DVaRtnTpwMGD3+32wgkPpNrMAAAAAElFTkSuQmCC"},
+    {"type": "text", "x": 29.5, "y": 9.5, "w": 18.5, "h": 10, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 29.5, "y": 20.5, "w": 18.5, "h": 6.5, "text": "No. {number}", "size": 10, "valign": "middle", "align": "center", "bold": true, "inverted": true}
+  ]
+}

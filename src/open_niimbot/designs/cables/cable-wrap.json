@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "UPLINK-01"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 1.5, "w": 46, "h": 6.4, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true, "font": "monospace"},
+    {"type": "text", "x": 2, "y": 8.3, "w": 46, "h": 6.4, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true, "font": "monospace"},
+    {"type": "text", "x": 2, "y": 15.1, "w": 46, "h": 6.4, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true, "font": "monospace"},
+    {"type": "text", "x": 2, "y": 21.9, "w": 46, "h": 6.4, "text": "{name}", "size": 13, "valign": "middle", "align": "center", "bold": true, "font": "monospace"}
+  ]
+}

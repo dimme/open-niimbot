@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Beeswax candle", "maker": "Anna Lindqvist", "url": "https://example.com"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2.5, "w": 27, "h": 4.5, "text": "HANDMADE", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 7.5, "w": 29, "h": 11.5, "text": "{name}", "size": 13, "valign": "middle", "bold": true, "font": "serif"},
+    {"type": "text", "x": 2, "y": 19.5, "w": 29, "h": 3.6, "text": "by", "size": 7, "valign": "middle", "italic": true, "font": "serif"},
+    {"type": "text", "x": 2, "y": 22.8, "w": 29, "h": 5.2, "text": "{maker}", "size": 9, "valign": "middle", "font": "serif"},
+    {"type": "qr", "x": 32, "y": 6.8, "w": 16, "h": 16, "data": "{url}"}
+  ]
+}

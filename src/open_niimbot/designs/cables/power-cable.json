@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"device": "NAS", "note": "Do not unplug"},
+  "elements": [
+    {"type": "line", "x": 24.9, "y": 0, "w": 0.25, "h": 2, "thickness": 0.25},
+    {"type": "line", "x": 24.9, "y": 28, "w": 0.25, "h": 2, "thickness": 0.25},
+    {"type": "image", "x": 8.2, "y": 2.5, "w": 6, "h": 7, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGsAAACgAQAAAAAj66/WAAAA4klEQVR42u2VQWrDQAxF38gm8SJQL7vowkfxUXKUHC1H8RG89CL4dyEn1nQoIQS6KCOw4SEk/T8zIKQ1SZLmD2kyWAXAvAAGNy4A081xwWN1hOvjZ2RRseJvWKPGX8QlwvDWAx4jja+99imDJ7V9gFRku6zyZ7YN0BbZyF2RTQH60lE4ygEjHMcICg5VGuyDIYwuejfaIDnz1IGRgigsXOkAxq5jBLTr8F3W72MxHoPNv8OGJ8e0z8HuSw3O3k6zd5J35gRsLQxoAPgkW4vnTYq0AI3utRyBr3D7C81U98J/xG8iyDzGy8u4zQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 2, "y": 10, "w": 18.5, "h": 9.5, "text": "{device}", "size": 14, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 20.5, "w": 18.5, "h": 6.5, "text": "{note}", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "image", "x": 35.7, "y": 2.5, "w": 6, "h": 7, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGsAAACgAQAAAAAj66/WAAAA4klEQVR42u2VQWrDQAxF38gm8SJQL7vowkfxUXKUHC1H8RG89CL4dyEn1nQoIQS6KCOw4SEk/T8zIKQ1SZLmD2kyWAXAvAAGNy4A081xwWN1hOvjZ2RRseJvWKPGX8QlwvDWAx4jja+99imDJ7V9gFRku6zyZ7YN0BbZyF2RTQH60lE4ygEjHMcICg5VGuyDIYwuejfaIDnz1IGRgigsXOkAxq5jBLTr8F3W72MxHoPNv8OGJ8e0z8HuSw3O3k6zd5J35gRsLQxoAPgkW4vnTYq0AI3utRyBr3D7C81U98J/xG8iyDzGy8u4zQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 29.5, "y": 10, "w": 18.5, "h": 9.5, "text": "{device}", "size": 14, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 29.5, "y": 20.5, "w": 18.5, "h": 6.5, "text": "{note}", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true}
+  ]
+}

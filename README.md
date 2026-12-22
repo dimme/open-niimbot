@@ -41,6 +41,26 @@ Try things without using up labels:
 - `--printer sim:FOLDER` runs the whole job against a simulated printer that
   writes PNG files.
 
+## Ready-made designs
+
+More than 60 designs are included, for jars, spices, the freezer, letters and
+parcels, keys, cables, drawers, moving boxes, binders, price tags, plants, paint
+tins, tools and more. [See them all](docs/designs.png).
+
+```sh
+open-niimbot designs                           # list them, with their fields
+open-niimbot designs cables --preview all.png  # see what they look like
+open-niimbot print jar --set name=Flour --set note="Best before 08/2027"
+```
+
+In the app, choose *File > New from design*, change what you like, and save it as
+a template of your own. A template with the same name as a design is used instead.
+
+They fit 50x30 mm labels, except `parcel` and `binder-spine`, which are 50x80 mm.
+`network-cable`, `power-cable` and `key-tag-folded` are folded at the marks, around
+the cable or key ring. `spices` is two labels, to cut apart. In `wifi`, write a
+backslash before any `\`, `;`, `,`, `"` or `:` in the name or password.
+
 ## Desktop app
 
 `open-niimbot gui`. Click to add things, drag to move, drag the blue corner to
@@ -93,7 +113,9 @@ python3 -m venv .venv && .venv/bin/pip install -e '.[gui,test]'
 
 `protocol.py` has the wire format, `printer.py` the print sequence and USB,
 `bluetooth.py` the Bluetooth connection, `label.py` the label model, `render.py`
-the drawing. `cli.py` and `gui/` sit on top.
+the drawing. `cli.py` and `gui/` sit on top. `designs/` has the ready-made designs:
+to add one, export it from the app into a category folder. Then update the picture
+with `open-niimbot designs --preview docs/designs.png`.
 
 The protocol was worked out by the community. Thanks to
 [niimbluelib](https://github.com/MultiMote/niimbluelib) and the

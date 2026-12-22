@@ -25,7 +25,7 @@ from ..errors import NiimbotError, PrinterBusy
 from ..label import ELEMENT_TYPES, Element, Label
 from ..printer import find_ports, open_printer
 from .canvas import Canvas
-from .dialogs import PrintDialog, PrinterDialog, TemplateDialog
+from .dialogs import DesignDialog, PrintDialog, PrinterDialog, TemplateDialog
 from .inspector import TITLES, Inspector
 
 STATUS_INTERVAL_MS = 15_000
@@ -134,6 +134,7 @@ class MainWindow(QMainWindow):
             return item
 
         new = action("New", self.new, keys.New)
+        design = action("New from design...", self.new_from_design, "Ctrl+Shift+N")
         open_ = action("Open template...", self.open, keys.Open)
         save = action("Save", self.save, keys.Save)
         save_as = action("Save as...", self.save_as, "Ctrl+Shift+S")
@@ -151,7 +152,7 @@ class MainWindow(QMainWindow):
         check = action("Check printer now", self.check_printer_now)
 
         file = self.menuBar().addMenu("&File")
-        file.addActions([new, open_, save, save_as])
+        file.addActions([new, design, open_, save, save_as])
         file.addSeparator()
         file.addActions([import_, export])
         file.addSeparator()
@@ -164,7 +165,7 @@ class MainWindow(QMainWindow):
 
         bar = QToolBar("Tools", movable=False)
         self.addToolBar(bar)
-        bar.addActions([new, open_, save])
+        bar.addActions([new, design, open_, save])
         bar.addSeparator()
         insert = self.menuBar().addMenu("&Insert")
         for kind, title in TITLES.items():
@@ -302,6 +303,11 @@ class MainWindow(QMainWindow):
     def new(self) -> None:
         if self._may_discard():
             self.set_label(Label(width=self.label.width, height=self.label.height), None)
+
+    def new_from_design(self) -> None:
+        dialog = DesignDialog(self)
+        if dialog.exec() and self._may_discard():
+            self.set_label(dialog.label(), None)
 
     def open(self) -> None:
         if not store.list_templates():

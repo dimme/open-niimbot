@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"product": "Coffee mug, blue", "price": "149 kr", "ean": "7350053850019"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 1.5, "w": 46, "h": 5.5, "text": "{product}", "size": 10, "valign": "middle"},
+    {"type": "text", "x": 2, "y": 6.5, "w": 46, "h": 10.5, "text": "{price}", "size": 22, "valign": "middle", "align": "center", "bold": true},
+    {"type": "barcode", "x": 6, "y": 17.5, "w": 38, "h": 11.3, "data": "{ean}", "format": "ean13"}
+  ]
+}

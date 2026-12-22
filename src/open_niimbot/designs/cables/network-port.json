@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"port": "2.14", "room": "Meeting room 2", "patch": "Panel B, port 14"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2.5, "w": 21, "h": 14.5, "text": "{port}", "size": 24, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 25, "y": 2.5, "w": 23, "h": 14.5, "text": "{room}", "valign": "middle", "bold": true},
+    {"type": "line", "x": 2, "y": 19, "w": 46, "h": 0.3},
+    {"type": "text", "x": 2, "y": 20, "w": 46, "h": 7.5, "text": "{patch}", "size": 11, "valign": "middle", "align": "center"}
+  ]
+}

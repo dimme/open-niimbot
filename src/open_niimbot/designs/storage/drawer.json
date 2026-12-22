@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Batteries", "contents": "AA, AAA, 9 V, button cells"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6, "radius": 3},
+    {"type": "text", "x": 4, "y": 3.5, "w": 42, "h": 14, "text": "{name}", "size": 26, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 4, "y": 18, "w": 42, "h": 8.5, "text": "{contents}", "size": 10, "valign": "middle", "align": "center"}
+  ]
+}

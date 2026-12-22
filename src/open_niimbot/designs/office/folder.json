@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"client": "Nordic Coffee AB", "project": "New website", "reference": "2027-014", "opened": "12 Jan 2027"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2, "w": 46, "h": 8.5, "text": "{client}", "size": 16, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 10.5, "w": 46, "h": 7, "text": "{project}", "valign": "middle"},
+    {"type": "line", "x": 2, "y": 18.8, "w": 46, "h": 0.5, "thickness": 0.5},
+    {"type": "text", "x": 2, "y": 20, "w": 22, "h": 3.5, "text": "Reference", "size": 7, "valign": "middle"},
+    {"type": "text", "x": 26, "y": 20, "w": 22, "h": 3.5, "text": "Opened", "size": 7, "valign": "middle"},
+    {"type": "text", "x": 2, "y": 23.2, "w": 22, "h": 5, "text": "{reference}", "size": 10, "valign": "middle", "bold": true},
+    {"type": "text", "x": 26, "y": 23.2, "w": 22, "h": 5, "text": "{opened}", "size": 10, "valign": "middle", "bold": true}
+  ]
+}

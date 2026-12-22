@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Anna Lindqvist", "street": "Storgatan 12 B", "city": "114 55 Stockholm, Sweden"},
+  "elements": [
+    {"type": "text", "x": 3, "y": 3, "w": 14, "h": 5, "text": "SENDER", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 9, "w": 44, "h": 7, "text": "{name}", "size": 13, "valign": "middle", "bold": true},
+    {"type": "text", "x": 3, "y": 16, "w": 44, "h": 5.5, "text": "{street}", "size": 10, "valign": "middle"},
+    {"type": "text", "x": 3, "y": 21.5, "w": 44, "h": 5.5, "text": "{city}", "size": 10, "valign": "middle"}
+  ]
+}

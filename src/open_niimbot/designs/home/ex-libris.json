@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Anna Lindqvist"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 27, "thickness": 0.6},
+    {"type": "rect", "x": 2.8, "y": 2.8, "w": 44.4, "h": 24.4, "thickness": 0.2},
+    {"type": "text", "x": 5, "y": 4.5, "w": 40, "h": 8.5, "text": "Ex Libris", "size": 18, "valign": "middle", "align": "center", "italic": true, "font": "serif"},
+    {"type": "line", "x": 17, "y": 13.8, "w": 16, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 5, "y": 14.8, "w": 40, "h": 9.5, "text": "{name}", "size": 15, "valign": "middle", "align": "center", "bold": true, "font": "serif"}
+  ]
+}

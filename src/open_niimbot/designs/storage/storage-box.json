@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Christmas", "contents": "Tree lights, baubles, star, table runner", "packed": "Jan 2027"},
+  "elements": [
+    {"type": "image", "x": 2.5, "y": 2.5, "w": 9, "h": 9, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJ0AAACgAQAAAAA+uVMIAAAAvklEQVR42u3TsY3EIBSE4X9fI1fKlraURimUQMhJiNnADsx7h6PbaJnwE4MYyUZSAeBVAXhKzYADzxTAgHzFemKIAekK7UBNp/pNfUwwDuwT6qbeZklgx3Mvyet6maWAuelQwdxKaMs75aSDuZUwlvXuRGB+JaRVvXrKmF8JZVXPnirmp0Nb1BWoYyPgwHpALe5s0ZLViPnveolWLEesliK2R1zE7/JH+G/c+er8SJKUP/eBfQnu7Ozs7Ozc5A3Xc0C25LaeqgAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 13.5, "y": 2, "w": 34.5, "h": 10, "text": "{name}", "size": 19, "valign": "middle", "bold": true},
+    {"type": "line", "x": 2, "y": 13, "w": 46, "h": 0.4, "thickness": 0.4},
+    {"type": "text", "x": 2, "y": 14, "w": 46, "h": 9, "text": "{contents}", "size": 10},
+    {"type": "text", "x": 2, "y": 23.3, "w": 46, "h": 4.7, "text": "Packed {packed}", "size": 8, "valign": "middle", "align": "right", "italic": true}
+  ]
+}

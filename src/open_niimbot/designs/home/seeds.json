@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Tomato", "variety": "San Marzano", "sow": "Mar to Apr", "year": "2027"},
+  "elements": [
+    {"type": "image", "x": 36, "y": 3, "w": 11, "h": 11, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACgAQAAAADCrHjCAAAC6UlEQVR42nWWvdHcNhCGH+5xdAw8IwYKHHhGZ1WgVNFHd+IylB1LUQkugcocqgSEDuFItIYfVgEAEgvASI7z3AtwuX9YVFVV4UXz8qiq6go8LfMAt5MJwAzwupCXqu7x6V7q/o7sv0IX8uP7S/cjs3/Sr1yP558CX85j1vxwHpcP9HIdd54iFOtHZvvF0oFGx5aYL9i3jm5PzDUvsTpNbCvh2urid1bMF0fkdT/jca2jszcAiLbGVDrWDtsACZa5js532A7I0RpY60KHacXuKeayt0bXe9k6zDXs1vHBuPqGTcsO4g2bO3sf2wGjZcs6NLpnu3cIaM2kE8txh7Vik291s4MNcda8Vres4Cr2bHN3CIAv2OczsFKbx25ZNM+y2QGHZX9unZpJdfmoMzdYXejU+U21l2ughk20e+cOe8TcXcv4LkPSzbX3zN4htCyXxSaV9yrd5Fs257BKNP6+5eBa3ZJKxl1sfNLoXs/qlvPj3hyt7mqYUvclQMS0h1r3oroB+DYepW692JC919EJoFvZu+/b3be6qcNmV7ClLA2rW9YiZVx8R2htGQybTXBL3biXbKrNO3XfyprVI/b5tcOM/6S+HmZJjgsdP6fSyGz9n3hMFVuK0sjsATy+DsNY7V2WsnTiFFGa8lFgst4DgbG+MaTxHgiI9R6LwGCCm/auZXATW0xw4/zijHkxT2drHgJM1YUmwGjMGxBAJt/oBmte/LYvmyWqqk/TyDyqGoJlI6DmTh8ZgfBaXWjAYXQTY1nMhS3eb6YLjoDj9+a8jU+2M6qGUM5ivHgB1bJ4WRAIATsAofr9e5oyo/vUC+w7/HKyNyDgfbqzAfgVBP5yZcNxgOr9ec2j3FQ9GiRNvHlU9OgxqKqqO1PAC0dMt98AeJvmxJjbt62Yw9xbzTN0HDz9iJvNoBdnvUfn+jkH7DwrD6GazuBfCUPbJ4+2e8o+tsxPLXNzyzrm0ZinnlUbJn90+viHDnvXsp+zKY9OslQwgwAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 2, "y": 2, "w": 33, "h": 9, "text": "{name}", "size": 18, "valign": "middle", "bold": true, "font": "serif"},
+    {"type": "text", "x": 2, "y": 11, "w": 33, "h": 5.5, "text": "{variety}", "size": 10, "valign": "middle", "italic": true, "font": "serif"},
+    {"type": "line", "x": 2, "y": 18, "w": 46, "h": 0.4, "thickness": 0.4},
+    {"type": "text", "x": 2, "y": 19, "w": 30, "h": 4, "text": "Sow", "size": 7, "valign": "middle"},
+    {"type": "text", "x": 34, "y": 19, "w": 14, "h": 4, "text": "Harvested", "size": 7, "valign": "middle"},
+    {"type": "text", "x": 2, "y": 22.8, "w": 30, "h": 5.5, "text": "{sow}", "size": 11, "valign": "middle", "bold": true},
+    {"type": "text", "x": 34, "y": 22.8, "w": 14, "h": 5.5, "text": "{year}", "size": 11, "valign": "middle", "bold": true}
+  ]
+}

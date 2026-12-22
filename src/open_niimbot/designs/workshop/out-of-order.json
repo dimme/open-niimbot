@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"reason": "Waiting for a spare part", "contact": "Anna, ext. 142"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 13, "text": "OUT OF ORDER", "size": 22, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 15, "w": 46, "h": 7, "text": "{reason}", "size": 11, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 2, "y": 22, "w": 46, "h": 6, "text": "{contact}", "size": 9.5, "valign": "middle", "align": "center", "bold": true}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"colour": "Chalk white", "code": "NCS S 0500-N", "room": "Living room walls", "date": "May 2027"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 9, "text": "{colour}", "size": 17, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 11.2, "w": 46, "h": 6, "text": "{code}", "valign": "middle", "align": "center", "bold": true},
+    {"type": "line", "x": 2, "y": 18, "w": 46, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 2, "y": 18.8, "w": 46, "h": 5, "text": "{room}", "size": 9.5, "valign": "middle", "align": "center"},
+    {"type": "text", "x": 2, "y": 23.6, "w": 46, "h": 4.6, "text": "{date}", "size": 8.5, "valign": "middle", "align": "center"}
+  ]
+}

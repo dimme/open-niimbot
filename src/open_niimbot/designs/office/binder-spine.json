@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 80,
+  "samples": {"category": "Accounting", "title": "Receipts and invoices", "period": "2027", "number": "1"},
+  "elements": [
+    {"type": "rect", "x": 1.5, "y": 1.5, "w": 47, "h": 77, "thickness": 0.6},
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 13, "text": "{period}", "size": 28, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 5, "y": 16, "w": 24, "h": 49, "text": "{title}", "size": 30, "valign": "middle", "align": "center", "bold": true, "rotation": 270},
+    {"type": "text", "x": 31, "y": 16, "w": 14, "h": 49, "text": "{category}", "size": 18, "valign": "middle", "align": "center", "rotation": 270},
+    {"type": "line", "x": 1.5, "y": 66.5, "w": 47, "h": 0.6, "thickness": 0.6},
+    {"type": "text", "x": 3, "y": 67.3, "w": 44, "h": 10.5, "text": "{number}", "size": 22, "valign": "middle", "align": "center", "bold": true}
+  ]
+}

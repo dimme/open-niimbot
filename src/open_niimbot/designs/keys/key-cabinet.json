@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"hook": "12", "name": "Server room", "details": "2 copies"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 3, "w": 16, "h": 24, "text": "{hook}", "size": 36, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 20, "y": 3, "w": 28, "h": 15, "text": "{name}", "size": 15, "valign": "middle", "bold": true},
+    {"type": "text", "x": 20, "y": 19, "w": 28, "h": 8, "text": "{details}", "size": 10, "valign": "middle"}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"number": "F7", "rating": "16 A", "circuit": "Kitchen sockets"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 2.5, "w": 17, "h": 14, "text": "{number}", "size": 26, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "image", "x": 22, "y": 3.5, "w": 8, "h": 12, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGUAAACgAQAAAAA9Ip9lAAABnElEQVR42n2WMZKEIBBFP11ULSHhZutNxpvt1aw9iUcwZKocewMQ+yswkU8b+wn6Gae4fm8pB/nkSQfRhwhEiWgjWgfjFgCAKy5+ty5UqUQH+vfciRLR5vvjVqKl1aF4uq90eSqCqTzQN9uJ0qByI1oRu5XLiaqqCvyoqiYxM9YcdxDtwNSrTETb4J4rURVDFsPvZUbjlOhAv8NOlGA7rOcUNDqsREung1PAnT5vsWJnpat00LWdKKH/DNtFPoupe1YGsZoRalS+qXISqzlDjUoSK0YdHMRoCsSI+Yf1NX8BQmJcaVVeSUjMqjzWaDdiECt2d7GaECtmKyMgC9q/lybJL0oRuz9DvVbfpVSWXmgu23kGeKJA33QcjJuIZrTNlnxwzaCju0g/aeEpNcKgMhJNRHMvFV1e/5rebpD6QmQyWUFpeh/HOciZNTfSzSmAj7++af6Knx2EUtHTyTAYF4km9NN0Nqu55TU9V9MNdgSaubKLtSsDUSSa+nldxaCquqj20rRqZvoj8oP9IRBFoone8hd1n2+7b/nH8g+YBruVB/wQKQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 31, "y": 2.5, "w": 17, "h": 14, "text": "{rating}", "size": 15, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 18, "w": 46, "h": 9.5, "text": "{circuit}", "size": 16, "valign": "middle", "align": "center", "bold": true}
+  ]
+}

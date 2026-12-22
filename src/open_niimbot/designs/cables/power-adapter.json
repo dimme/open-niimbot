@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"device": "Router", "voltage": "12 V", "current": "2 A", "connector": "5.5 x 2.1 mm, centre positive"},
+  "elements": [
+    {"type": "image", "x": 3, "y": 3, "w": 7, "h": 9, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGsAAACgAQAAAAAj66/WAAAA4klEQVR42u2VQWrDQAxF38gm8SJQL7vowkfxUXKUHC1H8RG89CL4dyEn1nQoIQS6KCOw4SEk/T8zIKQ1SZLmD2kyWAXAvAAGNy4A081xwWN1hOvjZ2RRseJvWKPGX8QlwvDWAx4jja+99imDJ7V9gFRku6zyZ7YN0BbZyF2RTQH60lE4ygEjHMcICg5VGuyDIYwuejfaIDnz1IGRgigsXOkAxq5jBLTr8F3W72MxHoPNv8OGJ8e0z8HuSw3O3k6zd5J35gRsLQxoAPgkW4vnTYq0AI3utRyBr3D7C81U98J/xG8iyDzGy8u4zQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 12, "y": 2.5, "w": 36, "h": 9.5, "text": "{device}", "size": 17, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 13.5, "w": 22.5, "h": 7.5, "text": "{voltage}", "size": 15, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 25.5, "y": 13.5, "w": 22.5, "h": 7.5, "text": "{current}", "size": 15, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 21.8, "w": 46, "h": 6, "text": "{connector}", "size": 8, "valign": "middle", "align": "center"}
+  ]
+}

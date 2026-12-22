@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Lasagne", "frozen": "3 Jan 2027", "use_by": "3 Apr 2027", "portions": "4"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 9, "text": "{name}", "size": 19, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "image", "x": 2.5, "y": 13.5, "w": 11.5, "h": 11.5, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIwAAACgAQAAAAD21bneAAADxElEQVR42rWWP47jNhTGf3wyPC6MtYoUBhLEyg2m3CKAmZsYyAX2BBkWaQPsEXSRYFmkGKSJbxBtMIVL7sRANIbsl4KkJGt2skGwMWCY84FDPb3vD59R4ufDKi8kLQgur3qo8c+gHhkg/k/oycEf11Dr4fdrKDTg3fVZAdzk+CPnyfHlhY7rf1worcnbVFVVO6iKuAwmtlAFbtqrFhpgMXmih9sJVIG9Pl7DsMq7Fphpc2ZDm6T/nU0h49bPu1p9Djp+HNFxrkDghxEdXfhHOg7olI6Oywt0tBHSKR1/KSM6wuoS5FcACmhmAOXJyjvnABzEVhwacTU8goWKJwJ1EA7wW6KjteAQOhyOEhwBziBJMZmOL0BcFMw8Fb2nFJsVsMwNl9xyV0JDA1bW4PFgq0yVzMc9tjBHjBvxBSwQLPvxtluEW469J8/gERjkTYcB4S24ZmDAIuqgHuniHnkcF+HgCdlP+bfi+Xq0qXA0Au8hZHC5A7hRz0rVb1Vh24G4NbdEqyjYwpVCw4ITACeM4w3yPcyTRA7MYblDVVvYqN+qx2R33KdHWtQmmVg4pre/j9Bj+rMDniIUMODgwAxcktwrTw01X2YVNrypolZ3DR5QbQptMf5bjHbcxSK+Yo5yRChcNHK405gMK9VGNSRHe4DtlbdvE9cAKU3OMzCXqzQRYH7tDtMreoiOJp/eJxNPC3QS7u1zb4chhjJUQ9bKyyl3St9xIEdmM3SCKFebdn60Oc1KO/AlhWru6iMdBUsuUcgCjdoDSwR1D3gQqNjXlBhHXWFTER8cO9jxPjenBYz6TfzVIHCTOjoDXqXqmxjZRaIlUhsZ8hgPyC8g6d6rmMPZys+OUwqENSd4aIS3UbYkGddAkaywGaxwdnagYv9AKfDTyFbHCsRyhDKDZ6jk9cSOxssNw92S86gZQTt4jbDG5Ny1a4xHaBliZ4aCsGfdh04BFsGOUsh79siZQSCRd+muqqo4IYfRpFAB6mY1WCy4PHXUktR3HlJMXCw03wolQZj7+KConiUIC6hcvN1LWxYAW6d/qnrYaqdh4xHnYQkW9hRAVcp3OYGiG8K6QtN1YonXiYYEtfjSqGq76l3bGhYjkRsgCLPJ8MCSYuq0chhEZhEtK7DbqMR0sS4sfANIOXhb/WY6Fvz3ycr3OZ1zQiVZe8iJCx2fvKR7Oj4+bOXqHWzyeJOgGADjF9JROEmuwQ5V5AN8yaQTpp+1+qljznxKx2iMSpNSWYK7e3Eky0NgomP8Qp+Vjn8JPR/cKjvlcTTM/w1TyBXmRXcZiQAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 15.5, "y": 11.8, "w": 14, "h": 5, "text": "Frozen", "size": 8, "valign": "middle"},
+    {"type": "text", "x": 15.5, "y": 17, "w": 14, "h": 5, "text": "Use by", "size": 8, "valign": "middle"},
+    {"type": "text", "x": 15.5, "y": 22.2, "w": 14, "h": 5, "text": "Portions", "size": 8, "valign": "middle"},
+    {"type": "text", "x": 30, "y": 11.8, "w": 18.5, "h": 5, "text": "{frozen}", "size": 10, "valign": "middle", "bold": true},
+    {"type": "text", "x": 30, "y": 17, "w": 18.5, "h": 5, "text": "{use_by}", "size": 10, "valign": "middle", "bold": true},
+    {"type": "text", "x": 30, "y": 22.2, "w": 18.5, "h": 5, "text": "{portions}", "size": 10, "valign": "middle", "bold": true}
+  ]
+}

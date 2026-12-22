@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 80,
+  "samples": {"sender": "Lindqvist Shop, Storgatan 12, 114 55 Stockholm", "name": "Erik Johansson", "street": "Havsvägen 3", "city": "413 01 Göteborg", "country": "Sweden", "reference": "ORD-10042"},
+  "elements": [
+    {"type": "text", "x": 3, "y": 2.5, "w": 14, "h": 4.5, "text": "FROM", "size": 8, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 7.5, "w": 44, "h": 9.5, "text": "{sender}", "size": 9},
+    {"type": "line", "x": 2, "y": 18, "w": 46, "h": 0.5, "thickness": 0.5},
+    {"type": "text", "x": 3, "y": 20, "w": 14, "h": 5.5, "text": "TO", "size": 10, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 3, "y": 26.5, "w": 44, "h": 8.5, "text": "{name}", "size": 17, "valign": "middle", "bold": true},
+    {"type": "text", "x": 3, "y": 35, "w": 44, "h": 7, "text": "{street}", "size": 13, "valign": "middle"},
+    {"type": "text", "x": 3, "y": 42, "w": 44, "h": 7, "text": "{city}", "size": 13, "valign": "middle", "bold": true},
+    {"type": "text", "x": 3, "y": 49, "w": 44, "h": 6, "text": "{country}", "valign": "middle"},
+    {"type": "line", "x": 2, "y": 57, "w": 46, "h": 0.5, "thickness": 0.5},
+    {"type": "barcode", "x": 3, "y": 60, "w": 44, "h": 17, "data": "{reference}"}
+  ]
+}

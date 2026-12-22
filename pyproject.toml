@@ -29,5 +29,8 @@ open-niimbot-gui = "open_niimbot.gui.app:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+open_niimbot = ["designs/*/*.json"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

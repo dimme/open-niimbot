@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Erik Johansson", "host": "Anna Lindqvist", "date": "12 Jan 2027"},
+  "elements": [
+    {"type": "text", "x": 1.5, "y": 1.5, "w": 47, "h": 8, "text": "VISITOR", "size": 16, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "text", "x": 2, "y": 10, "w": 46, "h": 9.5, "text": "{name}", "size": 17, "valign": "middle", "align": "center", "bold": true},
+    {"type": "line", "x": 2, "y": 20.3, "w": 46, "h": 0.25, "thickness": 0.25},
+    {"type": "text", "x": 2, "y": 21, "w": 26, "h": 7, "text": "Host: {host}", "size": 8, "valign": "middle"},
+    {"type": "text", "x": 29, "y": 21, "w": 19, "h": 7, "text": "{date}", "size": 8, "valign": "middle", "align": "right"}
+  ]
+}

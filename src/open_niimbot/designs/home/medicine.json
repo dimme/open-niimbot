@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Ibuprofen 400 mg", "person": "Anna", "dose": "1 tablet, at most 3 times a day", "expires": "11/2028"},
+  "elements": [
+    {"type": "image", "x": 2, "y": 2.5, "w": 8, "h": 8, "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAACgAQAAAACjtFqAAAAA3ElEQVR42u3XQQqCUBDG8f+bhFwEegSP0BG8WR3NI3QEj2DQwoX5tYt6M0EQRMSbnT8+4c2g4iRB4rEEBucnowWD0zNeICm7G4RxzYweNOXYyHA4Y4w5LhhDjisIV2L1eLAAB1s8jkZQNnub4uTkbY6To7clTg7e1jj5Nn6t0sNzdb/48PAFC/4QbiUJQJLGMpCCv4Pl81vwj/F7dQzerU876gOLk523Kk623uo4WXtr42TlrYsO2oc/5OZnlzB6PyPD9VlhuJZqjF2O+1fLSL45bADl20gjpWgVugFWATlqU9DFWwAAAABJRU5ErkJggg=="},
+    {"type": "text", "x": 12, "y": 2, "w": 36, "h": 9, "text": "{name}", "size": 14, "valign": "middle", "bold": true},
+    {"type": "text", "x": 2, "y": 11.8, "w": 46, "h": 5.2, "text": "For {person}", "size": 10, "valign": "middle"},
+    {"type": "text", "x": 2, "y": 17, "w": 46, "h": 5.2, "text": "{dose}", "size": 9, "valign": "middle"},
+    {"type": "text", "x": 2, "y": 23, "w": 46, "h": 5.2, "text": "Expires {expires}", "size": 9, "valign": "middle", "align": "center", "bold": true, "inverted": true}
+  ]
+}

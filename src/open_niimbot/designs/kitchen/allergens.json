@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "width": 50,
+  "height": 30,
+  "samples": {"name": "Carrot cake", "allergens": "Wheat, eggs, milk, walnuts"},
+  "elements": [
+    {"type": "text", "x": 2, "y": 1.5, "w": 46, "h": 8.5, "text": "{name}", "size": 17, "valign": "middle", "align": "center", "bold": true},
+    {"type": "text", "x": 2, "y": 10.5, "w": 46, "h": 5.5, "text": "CONTAINS ALLERGENS", "size": 10, "valign": "middle", "align": "center", "bold": true, "inverted": true},
+    {"type": "rect", "x": 2, "y": 10.5, "w": 46, "h": 17.5},
+    {"type": "text", "x": 3.5, "y": 16.5, "w": 43, "h": 11, "text": "{allergens}", "valign": "middle", "align": "center"}
+  ]
+}
